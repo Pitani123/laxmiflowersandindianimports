@@ -30,6 +30,8 @@ export default function HomePage() {
       <Navigation />
       
       <main className="flex-1">
+        <PromotionsBanner />
+
         {/* Hero Section */}
         <section className="relative overflow-hidden py-6 lg:py-8">
           {/* Background Image */}
@@ -114,8 +116,6 @@ export default function HomePage() {
             <ProductCategories />
           </div>
         </section>
-
-        <PromotionsBanner />
 
         {/* Features */}
         <section className="border-b border-border bg-card py-12">
