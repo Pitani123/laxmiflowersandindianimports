@@ -3,10 +3,10 @@ import { ArrowRight, CalendarDays } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const promotion = {
-  eyebrow: "Wedding Garland Promotion",
+  eyebrow: "Wedding Garlands Promotion",
   title: "Roses & Baby's Breath Wedding Garlands",
   dates: "January 1 – February 28, 2027",
-  href: "/products/wedding",
+  href: "/products/wedding/wedding-garlands",
 }
 
 const lengths = ["4 ft", "5 ft"]
@@ -22,36 +22,34 @@ export function PromotionsBanner() {
       aria-labelledby="promotions-heading"
       className="bg-primary text-primary-foreground"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:px-8 lg:py-8">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="text-sm font-bold uppercase tracking-widest text-primary-foreground/80">
+      <div className="mx-auto grid max-w-7xl items-center gap-4 px-4 py-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8 lg:px-8">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/80 sm:text-sm">
               {promotion.eyebrow}
             </p>
-            <span className="rounded-full bg-primary-foreground px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+            <span className="rounded-full bg-primary-foreground px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-primary">
               Pre-orders only
             </span>
           </div>
           <h2
             id="promotions-heading"
-            className="text-balance font-serif text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl"
+            className="text-balance font-serif text-xl font-bold leading-tight sm:text-2xl lg:text-3xl"
           >
             {promotion.title}
           </h2>
-          <p className="flex items-center gap-2 text-sm font-medium text-primary-foreground/90 sm:text-base">
+          <p className="flex items-center gap-2 text-sm font-medium text-primary-foreground/90">
             <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
               <span className="sr-only">Available </span>
               {promotion.dates}
+              <span className="sr-only">. This promotion applies to pre-orders only.</span>
             </span>
-          </p>
-          <p className="text-sm text-primary-foreground/80">
-            This promotion applies to pre-orders only.
           </p>
           <div className="pt-1">
             <Button
               asChild
-              size="lg"
+              size="default"
               className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
             >
               <Link href={promotion.href}>
@@ -70,14 +68,14 @@ export function PromotionsBanner() {
             </caption>
             <thead>
               <tr className="border-b border-primary-foreground/20">
-                <th scope="col" className="p-3 text-sm font-semibold sm:p-4">
+                <th scope="col" className="px-3 py-2 text-sm font-semibold sm:px-4">
                   <span className="sr-only">Garland set</span>
                 </th>
                 {lengths.map((length) => (
                   <th
                     key={length}
                     scope="col"
-                    className="p-3 text-right text-sm font-bold uppercase tracking-wider text-primary-foreground/80 sm:p-4"
+                    className="px-3 py-2 text-right text-xs font-bold uppercase tracking-wider text-primary-foreground/80 sm:px-4 sm:text-sm"
                   >
                     {length}
                   </th>
@@ -92,14 +90,14 @@ export function PromotionsBanner() {
                 >
                   <th
                     scope="row"
-                    className="p-3 text-base font-bold sm:p-4 sm:text-lg"
+                    className="px-3 py-2 text-base font-bold sm:px-4"
                   >
                     {row.label}
                   </th>
                   {row.prices.map((price, index) => (
                     <td
                       key={lengths[index]}
-                      className="p-3 text-right font-serif text-2xl font-bold sm:p-4 sm:text-3xl"
+                      className="px-3 py-2 text-right font-serif text-xl font-bold sm:px-4 sm:text-2xl"
                     >
                       {price}
                     </td>
