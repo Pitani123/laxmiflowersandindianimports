@@ -5,7 +5,6 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Car, Phone, Sparkles } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
-import { PromotionsBanner } from "@/components/promotions-banner"
 
 const carDecorations = [
   {
@@ -23,7 +22,6 @@ export default function CarDecorationsPage() {
       <Navigation />
 
       <main className="flex-1">
-        <PromotionsBanner />
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[400px]">
           <Image

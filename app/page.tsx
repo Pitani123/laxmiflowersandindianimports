@@ -3,7 +3,6 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { ProductCategories } from "@/components/product-categories"
-import { PromotionsBanner } from "@/components/promotions-banner"
 import { Star, Heart, Sparkles, Flower2, Gift } from "lucide-react"
 
 const features = [
@@ -30,7 +29,6 @@ export default function HomePage() {
       <Navigation />
       
       <main className="flex-1">
-        <PromotionsBanner />
 
         {/* Hero Section */}
         <section className="relative overflow-hidden py-6 lg:py-8">

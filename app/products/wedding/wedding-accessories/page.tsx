@@ -7,7 +7,6 @@ import { GarikaMunthaluCard } from "@/components/garika-munthalu-card"
 import { garikaMunthaluProducts } from "@/lib/garika-munthalu-data"
 import { ArrowLeft, Gem } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
-import { PromotionsBanner } from "@/components/promotions-banner"
 
 export default function WeddingAccessoriesPage() {
   return (
@@ -15,7 +14,6 @@ export default function WeddingAccessoriesPage() {
       <Navigation />
       
       <main className="flex-1">
-        <PromotionsBanner />
         {/* Hero Section with Garika Munthalu Collage */}
         <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
           {/* 5-Image Collage Grid */}

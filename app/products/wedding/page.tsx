@@ -28,7 +28,6 @@ const decorativeCoconutCollageImages = [
 ]
 import { ArrowLeft, Heart, Palmtree, Gem, Sparkles, Flame, Package, Car, Flower2 } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
-import { PromotionsBanner } from "@/components/promotions-banner"
 
 const subcategories = [
   {
@@ -103,7 +102,6 @@ export default function WeddingPage() {
       <Navigation />
       
       <main className="flex-1">
-        <PromotionsBanner />
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[400px]">
           <WeddingCollage />

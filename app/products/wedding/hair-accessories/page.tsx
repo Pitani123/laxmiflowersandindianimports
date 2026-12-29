@@ -7,7 +7,6 @@ import { HairAccessoriesCollage } from "@/components/hair-accessories-collage"
 import { hairAccessories } from "@/lib/hair-accessories-data"
 import { ArrowLeft, Sparkles } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
-import { PromotionsBanner } from "@/components/promotions-banner"
 
 export default function HairAccessoriesPage() {
   return (
@@ -15,7 +14,6 @@ export default function HairAccessoriesPage() {
       <Navigation />
       
       <main className="flex-1">
-        <PromotionsBanner />
         {/* Hero Section with Product Image Collage */}
         <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
           <HairAccessoriesCollage />

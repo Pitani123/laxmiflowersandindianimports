@@ -6,7 +6,6 @@ import { ArrowLeft, Flower2 } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ProductNotice } from "@/components/product-notice"
-import { PromotionsBanner } from "@/components/promotions-banner"
 import { GarlandGrid } from "@/components/garland-grid"
 import { IndiaWeddingGarlandsCollage } from "@/components/india-wedding-garlands-collage"
 import { indiaWeddingGarlands } from "@/lib/india-wedding-garlands-data"
@@ -20,7 +19,6 @@ export default function IndiaWeddingGarlandsPage() {
       <Navigation />
 
       <main className="flex-1">
-        <PromotionsBanner />
         <section className="relative flex min-h-[400px] items-end overflow-hidden bg-primary py-16 sm:py-20">
           <IndiaWeddingGarlandsCollage />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-transparent" />
