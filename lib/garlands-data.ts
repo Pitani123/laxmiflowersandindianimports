@@ -691,6 +691,15 @@ export function getExtrasByIds(ids: string[]): GarlandExtra[] {
   return garlandExtras.filter(extra => ids.includes(extra.id))
 }
 
+// Roses & Baby's Breath garlands covered by the Wedding Garlands Promotion.
+// Garlands where rose is only an "accent" are not part of the promotion.
+export function isPromotionGarland(garland: Garland): boolean {
+  const description = garland.description
+  const hasRoses = /\broses?\b(?!\s+accents?)/i.test(description)
+  const hasBabysBreath = /baby'?s breath/i.test(description)
+  return hasRoses && hasBabysBreath
+}
+
 // Helper function to format price
 export function formatPrice(priceInCents: number): string {
   return `$${(priceInCents / 100).toFixed(2)}`

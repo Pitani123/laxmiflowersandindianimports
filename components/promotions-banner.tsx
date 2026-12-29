@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, CalendarDays } from "lucide-react"
+import { ArrowRight, CalendarDays, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const promotion = {
@@ -7,6 +7,8 @@ const promotion = {
   title: "Roses & Baby's Breath Wedding Garlands",
   dates: "January 1 – February 28, 2027",
   href: "/products/wedding/wedding-garlands",
+  phone: "469-988-9029",
+  phoneHref: "tel:+14699889029",
 }
 
 const lengths = ["4 ft", "5 ft"]
@@ -46,7 +48,7 @@ export function PromotionsBanner() {
               <span className="sr-only">. This promotion applies to pre-orders only.</span>
             </span>
           </p>
-          <div className="pt-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
             <Button
               asChild
               size="default"
@@ -57,6 +59,16 @@ export function PromotionsBanner() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
+            <a
+              href={promotion.phoneHref}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground underline-offset-4 hover:underline"
+            >
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="font-medium text-primary-foreground/90">Call to order: </span>
+                {promotion.phone}
+              </span>
+            </a>
           </div>
         </div>
 
