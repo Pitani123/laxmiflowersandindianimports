@@ -24,9 +24,14 @@ export function PromotionsBanner() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:px-8 lg:py-8">
         <div className="flex flex-col gap-3">
-          <p className="text-sm font-bold uppercase tracking-widest text-primary-foreground/80">
-            {promotion.eyebrow}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-sm font-bold uppercase tracking-widest text-primary-foreground/80">
+              {promotion.eyebrow}
+            </p>
+            <span className="rounded-full bg-primary-foreground px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+              Pre-orders only
+            </span>
+          </div>
           <h2
             id="promotions-heading"
             className="text-balance font-serif text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl"
@@ -39,6 +44,9 @@ export function PromotionsBanner() {
               <span className="sr-only">Available </span>
               {promotion.dates}
             </span>
+          </p>
+          <p className="text-sm text-primary-foreground/80">
+            This promotion applies to pre-orders only.
           </p>
           <div className="pt-1">
             <Button

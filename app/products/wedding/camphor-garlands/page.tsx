@@ -7,6 +7,7 @@ import { CamphorGarlandCard } from "@/components/camphor-garland-card"
 import { camphorGarlands } from "@/lib/camphor-garlands-data"
 import { ArrowLeft, Flame, Info } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
+import { PromotionsBanner } from "@/components/promotions-banner"
 
 export default function CamphorGarlandsPage() {
   return (
@@ -14,6 +15,7 @@ export default function CamphorGarlandsPage() {
       <Navigation />
       
       <main className="flex-1">
+        <PromotionsBanner />
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[400px]">
           <Image

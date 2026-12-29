@@ -10,6 +10,7 @@ import { garlands as weddingGarlands } from "@/lib/garlands-data"
 import { WeddingGarlandsCollage } from "@/components/wedding-garlands-collage"
 import { ArrowLeft, Heart, Info } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
+import { PromotionsBanner } from "@/components/promotions-banner"
 
 export default function WeddingGarlandsPage() {
   const batchSize = 12
@@ -20,6 +21,7 @@ export default function WeddingGarlandsPage() {
       <Navigation />
       
       <main className="flex-1">
+        <PromotionsBanner />
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[400px]">
           <WeddingGarlandsCollage />

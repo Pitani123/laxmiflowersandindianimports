@@ -7,6 +7,7 @@ import { DecorativeCoconutCollage } from "@/components/decorative-coconut-collag
 import { decorativeCoconuts } from "@/lib/decorative-coconuts-data"
 import { ArrowLeft, Palmtree, Palette } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
+import { PromotionsBanner } from "@/components/promotions-banner"
 
 // Collage images using actual product images
 const collageImages = [
@@ -30,6 +31,7 @@ export default function DecorativeCoconutsPage() {
       <Navigation />
       
       <main className="flex-1">
+        <PromotionsBanner />
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[400px]">
           <DecorativeCoconutCollage images={collageImages} />

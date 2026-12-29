@@ -7,6 +7,7 @@ import { WeddingRentalsCollage } from "@/components/wedding-rentals-collage"
 import { weddingRentals } from "@/lib/wedding-rentals-data"
 import { ArrowLeft, Package } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
+import { PromotionsBanner } from "@/components/promotions-banner"
 
 export default function WeddingRentalsPage() {
   return (
@@ -14,6 +15,7 @@ export default function WeddingRentalsPage() {
       <Navigation />
 
       <main className="flex-1">
+        <PromotionsBanner />
         {/* Hero Section with Product Image Collage */}
         <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
           <WeddingRentalsCollage />
