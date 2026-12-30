@@ -33,10 +33,8 @@ const locations = [
     phone: "+1 (682) 439-6439",
     email: "laxmiflowers.aubrey@gmail.com",
     hours: {
-      weekdays: "11:00 AM - 9:00 PM",
-      saturday: "10:00 AM - 9:00 PM",
-      sunday: "10:00 AM - 9:00 PM",
-      friday: "11:00 AM - 9:00 PM",
+      monTue: "1:00 PM - 7:00 PM",
+      wedSun: "11:00 AM - 8:00 PM",
     },
     image: "/images/store-main.jpg",
     mapUrl: "https://maps.google.com/?q=6701+Collin+McKinney+Pkwy+Suite+103+McKinney+TX+75070",
@@ -200,11 +198,10 @@ export default function LocationsPage() {
                           <div>
                             <p className="font-medium text-foreground">Store Hours</p>
                             <div className="mt-1 space-y-1 text-sm text-muted-foreground">
-                              {location.id === "mckinney" ? (
+                              {"monTue" in location.hours ? (
                                 <>
-                                  <p><span className="font-medium text-foreground">Monday - Friday:</span> {location.hours.weekdays}</p>
-                                  <p><span className="font-medium text-foreground">Saturday:</span> {location.hours.saturday}</p>
-                                  <p><span className="font-medium text-foreground">Sunday:</span> {location.hours.sunday}</p>
+                                  <p><span className="font-medium text-foreground">Monday - Tuesday:</span> {location.hours.monTue}</p>
+                                  <p><span className="font-medium text-foreground">Wednesday - Sunday:</span> {location.hours.wedSun}</p>
                                 </>
                               ) : (
                                 <>
