@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 
 const promotion = {
-  eyebrow: "Wedding Garlands Promotion",
+  eyebrow: "Wedding Garlands/Coconuts/Accessories Promotion",
   terms: "Applies to selected products only",
   href: "/products/wedding/wedding-garlands",
   phone: "469-988-9029",
@@ -71,18 +71,11 @@ export function PromotionsBanner() {
               <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
                 <span className="font-medium text-primary-foreground/80">
-                  Call to order:{" "}
+                  Call Customer Service to find out more details:{" "}
                 </span>
                 {promotion.phone}
               </span>
             </a>
-            <Link
-              href={promotion.href}
-              className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
-            >
-              Shop wedding garlands
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </div>
