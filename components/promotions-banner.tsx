@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 const promotion = {
   eyebrow: "Wedding Garlands/Coconuts/Accessories Promotion",
   terms: "Applies to selected products only",
+  note: "Note: Promotion price will be honored during order placement when you talk to Customer Service.",
   href: "/products/wedding/wedding-garlands",
   phone: "469-988-9029",
   phoneHref: "tel:+14699889029",
@@ -78,6 +79,9 @@ export function PromotionsBanner() {
             </a>
           </div>
         </div>
+        <p className="pb-1.5 text-[11px] leading-snug text-primary-foreground/80">
+          {promotion.note}
+        </p>
       </div>
 
       <div className="border-t border-primary-foreground/20">
