@@ -134,6 +134,13 @@ export const hairAccessories: HairAccessory[] = [
     name: "LFUSHA020",
     description: "Red rose and baby's breath floral hair set with coordinating rose-and-flower hair pieces for wedding styling.",
     images: ["https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-10-03%20at%204.30.03%20PM-3L2rrwc0930DE4GDMocqkM19m5DRW4.jpeg"],
-    priceInCents: 2500 // $25.00,
-  }
+    priceInCents: 2500, // $25.00
+  },
+  {
+    id: "hair-021",
+    name: "LFUSHA021",
+    description: "Full white jasmine-style flower hair accessory in a classic horseshoe shape, with black thread ties for secure wear. Perfect for traditional bridal hairstyles and religious ceremonies.",
+    images: ["https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-10-31%20at%202.00.47%20PM-YUeGrcYetaHqkrvBPlM2Vamf1DKGEd.jpeg"],
+    priceInCents: 2500, // $25.00
+  },
 ]
