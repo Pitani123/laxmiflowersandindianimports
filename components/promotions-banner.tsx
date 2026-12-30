@@ -7,6 +7,16 @@ const promotion = {
   href: "/products/wedding/wedding-garlands",
 };
 
+const sellWhatsappMessage =
+  "Hi Laxmi Flowers, I would like to sell my used wedding items. I will send photos and videos for a quote.";
+
+const sellPromotion = {
+  eyebrow: "Thinking of selling your wedding items?",
+  headline: "Brought traditional wedding items from India?",
+  body: "Send us photos and videos of your used pieces and get a price within 24–48 hours. We buy from anywhere in the US.",
+  href: `https://wa.me/14699889029?text=${encodeURIComponent(sellWhatsappMessage)}`,
+};
+
 const garlandPrices = [
   { label: "Single", four: "$80", five: "$85" },
   { label: "Pair", four: "$159", five: "$169" },
@@ -100,6 +110,29 @@ export function PromotionsBanner() {
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="border-t border-primary-foreground/20 bg-secondary text-secondary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8">
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-primary">
+              {sellPromotion.eyebrow}
+            </h2>
+            <p className="text-xs leading-snug">
+              <span className="font-bold">{sellPromotion.headline}</span>{" "}
+              {sellPromotion.body}
+            </p>
+          </div>
+          <a
+            href={sellPromotion.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Send Photos on WhatsApp
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
       </div>
     </section>
   );
