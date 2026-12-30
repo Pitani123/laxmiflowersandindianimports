@@ -1,13 +1,10 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
 
 const promotion = {
   eyebrow: "Wedding Garlands/Coconuts/Accessories Promotion",
   terms: "Applies to selected products only",
   note: "Promotional pricing is applied when you place your pre-order by phone with Customer Service.",
   href: "/products/wedding/wedding-garlands",
-  phone: "469-988-9029",
-  phoneHref: "tel:+14699889029",
 };
 
 const garlandPrices = [
@@ -49,38 +46,19 @@ export function PromotionsBanner() {
       className="bg-primary text-primary-foreground"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <h2
-              id="promotions-heading"
-              className="text-xs font-bold uppercase tracking-wider"
-            >
-              {promotion.eyebrow}
-            </h2>
-            <span className="rounded-full bg-primary-foreground px-2 py-px text-[10px] font-bold uppercase tracking-wider text-primary">
-              Pre-orders only
-            </span>
-            <span className="text-xs text-primary-foreground/80">
-              {promotion.terms}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold">
-            <a
-              href={promotion.phoneHref}
-              className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
-            >
-              <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>
-                <span className="font-medium text-primary-foreground/80">
-                  Call Customer Service for details:{" "}
-                </span>
-                {promotion.phone}
-              </span>
-            </a>
-          </div>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 py-1.5">
+          <h2
+            id="promotions-heading"
+            className="text-xs font-bold uppercase tracking-wider"
+          >
+            {promotion.eyebrow}
+          </h2>
+          <span className="rounded-full bg-primary-foreground px-2 py-px text-[10px] font-bold uppercase tracking-wider text-primary">
+            Pre-orders only
+          </span>
         </div>
-        <p className="pb-1.5 text-[11px] leading-snug text-primary-foreground/80">
-          {promotion.note}
+        <p className="pb-1.5 text-xs leading-snug text-primary-foreground/80">
+          {promotion.terms}. {promotion.note}
         </p>
       </div>
 
