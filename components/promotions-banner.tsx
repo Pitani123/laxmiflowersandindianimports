@@ -1,11 +1,11 @@
 import Link from "next/link"
-import { ArrowRight, CalendarDays, Phone } from "lucide-react"
+import { ArrowRight, Info, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const promotion = {
   eyebrow: "Wedding Garlands Promotion",
   title: "Roses & Baby's Breath Wedding Garlands",
-  dates: "January 1 – February 28, 2027",
+  terms: "Applies to selected garlands only. Pre-orders only.",
   href: "/products/wedding/wedding-garlands",
   phone: "469-988-9029",
   phoneHref: "tel:+14699889029",
@@ -41,12 +41,8 @@ export function PromotionsBanner() {
             {promotion.title}
           </h2>
           <p className="flex items-center gap-2 text-sm font-medium text-primary-foreground/90">
-            <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              <span className="sr-only">Available </span>
-              {promotion.dates}
-              <span className="sr-only">. This promotion applies to pre-orders only.</span>
-            </span>
+            <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{promotion.terms}</span>
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
             <Button
