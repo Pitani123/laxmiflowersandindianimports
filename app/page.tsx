@@ -29,6 +29,7 @@ export default function HomePage() {
       <Navigation />
       
       <main className="flex-1">
+
         {/* Hero Section */}
         <section className="relative overflow-hidden py-6 lg:py-8">
           {/* Background Image */}

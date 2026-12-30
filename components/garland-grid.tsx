@@ -10,9 +10,11 @@ interface GarlandGridProps {
   /** How many cards to show initially and to reveal on each "Load More" click. */
   batchSize?: number
   onAllDisplayed?: () => void
+  /** Returns true for garlands that should show the promotion notice. */
+  isPromoted?: (garland: Garland) => boolean
 }
 
-export function GarlandGrid({ garlands, batchSize = 12, onAllDisplayed }: GarlandGridProps) {
+export function GarlandGrid({ garlands, batchSize = 12, onAllDisplayed, isPromoted }: GarlandGridProps) {
   const [visibleCount, setVisibleCount] = useState(batchSize)
 
   const visibleGarlands = garlands.slice(0, visibleCount)
@@ -23,7 +25,11 @@ export function GarlandGrid({ garlands, batchSize = 12, onAllDisplayed }: Garlan
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visibleGarlands.map((garland) => (
-          <GarlandCard key={garland.id} garland={garland} />
+          <GarlandCard
+            key={garland.id}
+            garland={garland}
+            promoted={isPromoted?.(garland) ?? false}
+          />
         ))}
       </div>
 

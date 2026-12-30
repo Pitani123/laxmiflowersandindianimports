@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import { DBProduct } from '@/lib/types'
 import { AddToCartButton } from '@/components/add-to-cart-button'
-import { Store, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Store, Phone, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -73,11 +73,24 @@ export function ProductCard({ product, showCartButton = true }: ProductCardProps
           <div className="mt-3 flex items-center justify-between">
             {product.price_in_cents > 0 ? (
               <span className="text-lg font-bold text-primary">{formatPrice(product.price_in_cents)}</span>
+            ) : product.pre_order_only ? (
+              <a
+                href="tel:+14699889029"
+                className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                <Phone className="h-4 w-4" />
+                Call for Pricing
+              </a>
             ) : (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Store className="h-4 w-4" />
                 <span className="text-sm">Contact for Price</span>
               </div>
+            )}
+            {product.pre_order_only && (
+              <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                Pre-order only
+              </span>
             )}
           </div>
           {canAddToCart && (
