@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button"
 import { PoojaGarlandCard } from "@/components/pooja-garland-card"
 import { PoojaGarlandsCollage } from "@/components/pooja-garlands-collage"
 import { poojaGarlandProducts } from "@/data/pooja-garlands"
-import { ArrowLeft, Heart } from "lucide-react"
+import { ArrowLeft, Heart, Loader2 } from "lucide-react"
+import { useInfiniteScroll } from "@/hooks/use-infinite-scroll"
 import { ProductNotice } from "@/components/product-notice"
 
 export default function PoojaGarlandsPage() {
@@ -18,6 +19,12 @@ export default function PoojaGarlandsPage() {
   const displayedProducts = products.slice(0, displayedCount)
   const hasMoreProducts = displayedCount < products.length
   const showFooter = !hasMoreProducts
+
+  const loadNextBatch = () => setDisplayedCount((count) => Math.min(count + batchSize, products.length))
+  const sentinelRef = useInfiniteScroll<HTMLDivElement>(loadNextBatch, {
+    enabled: hasMoreProducts,
+    loadedCount: displayedCount,
+  })
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -60,14 +67,13 @@ export default function PoojaGarlandsPage() {
                   ))}
                 </div>
                 {hasMoreProducts && (
-                  <div className="mt-10 flex justify-center">
-                    <Button
-                      type="button"
-                      size="lg"
-                      onClick={() => setDisplayedCount((count) => Math.min(count + batchSize, products.length))}
-                      className="min-w-52 px-8 py-5 text-lg bg-primary text-primary-foreground hover:bg-primary/90"
-                    >
-                      Load More ({products.length - displayedCount} more)
+                  <div ref={sentinelRef} className="mt-10 flex flex-col items-center gap-3" aria-live="polite">
+                    <p className="flex items-center gap-2 text-base text-muted-foreground">
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Loading more products... Showing {displayedProducts.length} of {products.length}
+                    </p>
+                    <Button type="button" variant="outline" size="lg" className="min-w-52" onClick={loadNextBatch}>
+                      Show {Math.min(batchSize, products.length - displayedCount)} more
                     </Button>
                   </div>
                 )}
