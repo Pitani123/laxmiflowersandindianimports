@@ -14,10 +14,9 @@ import { cn } from '@/lib/utils'
 
 interface GarlandCardProps {
   garland: Garland
-  promoted?: boolean
 }
 
-export function GarlandCard({ garland, promoted = false }: GarlandCardProps) {
+export function GarlandCard({ garland }: GarlandCardProps) {
   const [selectedSizeId, setSelectedSizeId] = useState(garland.sizes[0]?.id || '')
   const [selectedExtras, setSelectedExtras] = useState<string[]>([])
   const [isAdded, setIsAdded] = useState(false)
@@ -159,22 +158,6 @@ export function GarlandCard({ garland, promoted = false }: GarlandCardProps) {
         <h3 className="font-serif text-lg font-bold text-foreground">{garland.name}</h3>
         <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{garland.description}</p>
         <p className="mt-1 text-xs italic text-muted-foreground/70">Color customizations available</p>
-
-        {promoted && (
-          <div className="mt-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-sm text-primary">
-            <p className="font-semibold">This product is under promotion.</p>
-            <p className="mt-0.5 text-foreground">
-              Call the store at{' '}
-              <a
-                href="tel:+14699889029"
-                className="font-semibold text-primary underline underline-offset-2"
-              >
-                469-988-9029
-              </a>{' '}
-              to get the promotion price.
-            </p>
-          </div>
-        )}
 
         {/* Size Selection */}
         <div className="mt-4">
