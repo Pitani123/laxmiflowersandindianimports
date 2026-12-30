@@ -248,4 +248,15 @@ export const looseFlowerProducts: DBProduct[] = [
     created_at: '2026-01-01T00:00:00Z',
     updated_at: '2026-01-01T00:00:00Z',
   },
+  {
+    id: 'loose-023',
+    name: 'Bilva Patra (Bael Leaves)',
+    description: 'Fresh bilva patra (bael leaves), $1.00 per leaf. Sacred leaves offered to Lord Shiva during pooja, abhishekam, and Maha Shivaratri.',
+    price_in_cents: 100,
+    category: 'loose-flowers',
+    image_url: '/images/loose-flowers/bilva-patra-trifoliate.png',
+    is_active: true,
+    created_at: '2026-01-01T00:00:00Z',
+    updated_at: '2026-01-01T00:00:00Z',
+  },
 ]
