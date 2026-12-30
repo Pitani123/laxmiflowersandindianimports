@@ -259,4 +259,16 @@ export const looseFlowerProducts: DBProduct[] = [
     created_at: '2026-01-01T00:00:00Z',
     updated_at: '2026-01-01T00:00:00Z',
   },
+  {
+    id: 'loose-024',
+    name: 'Tulasi Loose',
+    description: 'Fresh loose tulasi (holy basil) leaves and manjari sprigs. Sacred offering for daily pooja and Vishnu worship. Available for pre-orders only.',
+    price_in_cents: 0,
+    pre_order_only: true,
+    category: 'loose-flowers',
+    image_url: '/images/loose-flowers/tulasi-loose.png',
+    is_active: true,
+    created_at: '2026-12-30T00:00:00Z',
+    updated_at: '2026-12-30T00:00:00Z',
+  },
 ]

@@ -6,7 +6,7 @@ import { DBProduct } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { ShoppingBag, Check, X, ZoomIn } from 'lucide-react'
+import { ShoppingBag, Check, X, ZoomIn, Phone } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { useCart } from '@/lib/cart-context'
 import { cn } from '@/lib/utils'
@@ -39,6 +39,7 @@ export function PoojaGarlandCard({ product }: PoojaGarlandCardProps) {
   const [isImageOpen, setIsImageOpen] = useState(false)
   const { addItem } = useCart()
 
+  const isCallForPricing = product.price_in_cents === 0
   const pricePerFoot = product.price_per_foot_in_cents ?? 1200
   const selectedSize = poojaGarlandSizes.find(s => s.id === selectedSizeId)
   const selectedFeet = Number.parseInt(selectedSizeId, 10)
@@ -115,6 +116,26 @@ export function PoojaGarlandCard({ product }: PoojaGarlandCardProps) {
       <div className="p-5">
         {/* Name & Store Contact */}
         <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+        {isCallForPricing ? (
+          <>
+            <p className="mt-1 text-sm text-muted-foreground">{product.description}</p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              {product.pre_order_only && (
+                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                  Pre-order only
+                </span>
+              )}
+              <p className="text-base font-bold text-primary">Call for Pricing</p>
+            </div>
+            <Button asChild className="mt-4 w-full bg-primary hover:bg-primary/90">
+              <a href="tel:+14699889029">
+                <Phone className="mr-2 h-4 w-4" />
+                Call to Pre-order
+              </a>
+            </Button>
+          </>
+        ) : (
+        <>
         <p className="mt-1 text-sm text-muted-foreground">Call store for more details</p>
 
         {/* Size Selection */}
@@ -178,6 +199,8 @@ export function PoojaGarlandCard({ product }: PoojaGarlandCardProps) {
             </>
           )}
         </Button>
+        </>
+        )}
       </div>
     </div>
   )

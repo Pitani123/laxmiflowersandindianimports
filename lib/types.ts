@@ -6,6 +6,7 @@ export interface DBProduct {
   description: string | null
   price_in_cents: number
   price_per_foot_in_cents?: number
+  pre_order_only?: boolean
   category: string
   image_url: string | null
   additional_images?: string[]
