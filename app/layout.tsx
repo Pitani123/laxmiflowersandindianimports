@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { CartProvider } from '@/lib/cart-context'
 import { CartDrawer } from '@/components/cart-drawer'
 import { WhatsAppChat } from '@/components/whatsapp-chat'
+import { BackToTop } from '@/components/back-to-top'
 import './globals.css'
 
 const playfair = Playfair_Display({ 
@@ -50,6 +51,7 @@ export default function RootLayout({
         <CartProvider>
           {children}
           <CartDrawer />
+          <BackToTop />
           <WhatsAppChat />
         </CartProvider>
         <Analytics />
