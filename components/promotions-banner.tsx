@@ -13,7 +13,7 @@ const sellWhatsappMessage =
 const sellPromotion = {
   eyebrow: "Thinking of selling your wedding items?",
   headline: "Brought traditional wedding items from India?",
-  body: "Send us photos and videos of your used pieces and get a price within 24–48 hours. We buy from anywhere in the US.",
+  body: "Send us photos and videos of your used pieces and get a price. We buy from anywhere in the US.",
   href: `https://wa.me/14699889029?text=${encodeURIComponent(sellWhatsappMessage)}`,
 };
 
