@@ -103,8 +103,8 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <span className="text-sm text-background/70">
-                  Monday - Friday: 11 AM - 9 PM<br />
-                  Saturday - Sunday: 10 AM - 9 PM<br />
+                  Monday - Tuesday: 1 PM - 7 PM<br />
+                  Wednesday - Sunday: 11 AM - 8 PM<br />
                   Festival & seasonal: 10 AM - 10 PM
                 </span>
               </li>
