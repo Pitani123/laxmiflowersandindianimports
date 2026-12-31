@@ -26,7 +26,7 @@ const decorativeCoconutCollageImages = [
     alt: "DecorativeCoconut_008 - Green coconut with Om symbol lotus mandala design"
   }
 ]
-import { ArrowLeft, Heart, Palmtree, Gem, Sparkles, Flame, Package, Car, Flower2 } from "lucide-react"
+import { ArrowLeft, Heart, Palmtree, Gem, Sparkles, Flame, Car, Flower2 } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
 
 const subcategories = [
@@ -77,14 +77,6 @@ const subcategories = [
     image: "/images/hair-accessories.jpg",
     href: "/products/wedding/hair-accessories",
     icon: Sparkles,
-  },
-  {
-    id: "rentals",
-    name: "Wedding Rentals",
-    description: "Traditional wedding ritual items available to rent per day",
-    image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Kashi%20yatra%20set-0AyQNDakKZBOFdqw5FptkHRPL9M3Hv.jpeg",
-    href: "/products/wedding/rentals",
-    icon: Package,
   },
   {
     id: "car-decorations",
