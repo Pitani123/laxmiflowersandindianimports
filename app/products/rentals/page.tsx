@@ -45,9 +45,6 @@ export default async function RentalsPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 sm:shrink-0">
-                  <Button asChild size="lg">
-                    <a href="#wedding-rentals">Browse Wedding Rentals</a>
-                  </Button>
                   <Button asChild size="lg" variant="secondary">
                     <a href="tel:+14699889029">
                       <Phone data-icon="inline-start" />
@@ -63,18 +60,10 @@ export default async function RentalsPage() {
         <section className="py-10 lg:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {weddingRentals.length > 0 && (
-              <section id="wedding-rentals" aria-labelledby="wedding-rentals-heading" className="mb-14 scroll-mt-8">
-                <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Traditional ceremony pieces</p>
-                    <h2 id="wedding-rentals-heading" className="mt-1 font-serif text-3xl font-bold text-foreground sm:text-4xl">
-                      Wedding Rentals
-                    </h2>
-                  </div>
-                  <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                    Rent by the day; contact us to check availability and pricing.
-                  </p>
-                </div>
+              <section id="wedding-rentals" aria-label="Wedding rental collection" className="mb-14 scroll-mt-8">
+                <p className="mb-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+                  Rent by the day; contact us to check availability and pricing.
+                </p>
                 <ProductNotice variant="wedding-rentals" />
                 <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {weddingRentals.map((product) => <WeddingRentalCard key={product.id} product={product} />)}
