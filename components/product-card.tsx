@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { AddToCartButton } from '@/components/add-to-cart-button'
 import { productDetailHref } from '@/lib/product-links'
+import { Button } from '@/components/ui/button'
 import { ArrowRight, Store, Phone, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   Dialog,
@@ -99,12 +100,19 @@ export function ProductCard({ product, showCartButton = true }: ProductCardProps
               </span>
             )}
           </div>
-          {canAddToCart && (
-            <AddToCartButton product={product} className="mt-3 w-full" />
-          )}
-          <Link href={productDetailHref(product.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-            View product details <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="mt-3 flex gap-2">
+            {canAddToCart && (
+              <AddToCartButton
+                product={product}
+                className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm"
+              />
+            )}
+            <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+              <Link href={productDetailHref(product.id)}>
+                View product details <ArrowRight data-icon="inline-end" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
 

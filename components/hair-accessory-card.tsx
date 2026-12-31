@@ -90,31 +90,32 @@ export function HairAccessoryCard({ product }: HairAccessoryCardProps) {
             <span className="text-lg font-bold text-primary">{formatPrice(product.priceInCents)}</span>
           </div>
           
-          {/* Add to Cart Button */}
-          <Button
-            onClick={handleAddToCart}
-            className={cn(
-              "mt-4 w-full transition-all",
-              isAdded 
-                ? "bg-green-600 hover:bg-green-600" 
-                : "bg-primary hover:bg-primary/90"
-            )}
-          >
-            {isAdded ? (
-              <>
-                <Check className="mr-2 h-4 w-4" />
-                Added to Cart
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="mr-2 h-4 w-4" />
-                Add to Cart
-              </>
-            )}
-          </Button>
-          <Link href={hairAccessoryDetailHref(product.id)} className="mt-4 inline-flex items-center text-sm font-medium text-primary hover:underline">
-            View product details
-          </Link>
+          <div className="mt-4 flex gap-2">
+            <Button
+              onClick={handleAddToCart}
+              className={cn(
+                "min-w-0 flex-1 px-2 text-xs transition-all sm:px-4 sm:text-sm",
+                isAdded
+                  ? "bg-green-600 hover:bg-green-600"
+                  : "bg-primary hover:bg-primary/90"
+              )}
+            >
+              {isAdded ? (
+                <>
+                  <Check data-icon="inline-start" />
+                  Added to Cart
+                </>
+              ) : (
+                <>
+                  <ShoppingBag data-icon="inline-start" />
+                  Add to Cart
+                </>
+              )}
+            </Button>
+            <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+              <Link href={hairAccessoryDetailHref(product.id)}>View product details</Link>
+            </Button>
+          </div>
         </div>
       </div>
 
