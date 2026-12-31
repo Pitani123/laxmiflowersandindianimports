@@ -7,6 +7,7 @@ import { CopyProductLink } from '@/components/copy-product-link'
 import { Footer } from '@/components/footer'
 import { Navigation } from '@/components/navigation'
 import { AddToCartButton } from '@/components/add-to-cart-button'
+import { ProductDetailAddToCart } from '@/components/product-detail-add-to-cart'
 import { Button } from '@/components/ui/button'
 import { getShareableProduct } from '@/lib/shareable-products'
 
@@ -91,14 +92,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       </li>
                     ))}
                   </ul>
-                  <Link href={product.categoryHref} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-                    Select options on the category page <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                  {product.cartOptions?.length ? (
+                    <ProductDetailAddToCart
+                      productId={product.id}
+                      productName={product.name}
+                      description={product.description}
+                      imageUrl={product.images[0] ?? null}
+                      category={product.cartCategory ?? product.category}
+                      options={product.cartOptions}
+                      cartVariantBaseId={product.cartVariantBaseId}
+                    />
+                  ) : (
+                    <Link href={product.categoryHref} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+                      Select options on the category page <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               )}
 
               <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
-                {canAddToCart && product.cartProduct ? (
+                {canAddToCart && product.cartProduct && !product.cartOptions?.length ? (
                   <AddToCartButton product={product.cartProduct} className="w-full sm:w-auto" />
                 ) : product.preOrderOnly ? (
                   <Button asChild className="w-full sm:w-auto">

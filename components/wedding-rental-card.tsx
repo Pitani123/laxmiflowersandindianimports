@@ -3,8 +3,9 @@
 import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { WeddingRental } from '@/lib/wedding-rentals-data'
-import { ArrowRight, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -73,9 +74,7 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
           <div className="mt-3 flex items-center justify-between">
             <span className="text-lg font-bold text-primary">{formatPricePerDay(product.pricePerDayInCents)}</span>
           </div>
-          <Link href={weddingRentalDetailHref(product.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-            View product details <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+  <ProductDetailsLink href={weddingRentalDetailHref(product.id)} className="mt-4" />
         </div>
       </div>
 

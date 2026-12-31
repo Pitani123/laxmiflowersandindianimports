@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { GarikaMunthalu, formatGarikaMunthaluPrice } from '@/lib/garika-munthalu-data'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -212,9 +213,7 @@ export function GarikaMunthaluCard({ product }: GarikaMunthaluCardProps) {
               </>
             )}
           </Button>
-          <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
-            <Link href={garikaMunthaluDetailHref(product.id)}>View product details</Link>
-          </Button>
+          <ProductDetailsLink href={garikaMunthaluDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
         </div>
       </div>
 

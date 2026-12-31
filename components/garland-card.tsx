@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { Garland, GarlandExtra, getExtrasByIds, formatPrice } from '@/lib/garlands-data'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -266,9 +267,7 @@ export function GarlandCard({ garland, detailHref = usaGarlandDetailHref }: Garl
               </>
             )}
           </Button>
-          <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
-            <Link href={detailHref(garland.id)}>View product details</Link>
-          </Button>
+          <ProductDetailsLink href={detailHref(garland.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
         </div>
       </div>
 

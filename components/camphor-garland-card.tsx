@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { CamphorGarland, CamphorGarlandExtra, getCamphorExtrasByIds, formatCamphorPrice } from '@/lib/camphor-garlands-data'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -262,9 +263,7 @@ export function CamphorGarlandCard({ garland }: CamphorGarlandCardProps) {
               </>
             )}
           </Button>
-          <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
-            <Link href={camphorGarlandDetailHref(garland.id)}>View product details</Link>
-          </Button>
+          <ProductDetailsLink href={camphorGarlandDetailHref(garland.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
         </div>
       </div>
 

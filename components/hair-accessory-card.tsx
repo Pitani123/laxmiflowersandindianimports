@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { HairAccessory } from '@/lib/hair-accessories-data'
 import { X, ZoomIn, ChevronLeft, ChevronRight, ShoppingBag, Check } from 'lucide-react'
 import {
@@ -112,9 +113,7 @@ export function HairAccessoryCard({ product }: HairAccessoryCardProps) {
                 </>
               )}
             </Button>
-            <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
-              <Link href={hairAccessoryDetailHref(product.id)}>View product details</Link>
-            </Button>
+          <ProductDetailsLink href={hairAccessoryDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
           </div>
         </div>
       </div>

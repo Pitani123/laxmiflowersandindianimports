@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { DecorativeCoconut, formatPrice } from '@/lib/decorative-coconuts-data'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
@@ -167,9 +168,7 @@ export function DecorativeCoconutCard({ coconut }: DecorativeCoconutCardProps) {
               </>
             )}
           </Button>
-          <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
-            <Link href={decorativeCoconutDetailHref(coconut.id)}>View product details</Link>
-          </Button>
+          <ProductDetailsLink href={decorativeCoconutDetailHref(coconut.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
         </div>
       </div>
 

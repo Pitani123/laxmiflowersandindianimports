@@ -4,8 +4,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { Button } from '@/components/ui/button'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { productDetailHref } from '@/lib/product-links'
-import { ArrowRight, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 
 interface RentalCardProps {
   product: DBProduct
@@ -41,9 +42,7 @@ export function RentalCard({ product }: RentalCardProps) {
             Call for Pricing
           </a>
         </Button>
-        <Link href={productDetailHref(product.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-          View product details <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        <ProductDetailsLink href={productDetailHref(product.id)} className="mt-3" />
       </div>
     </div>
   )

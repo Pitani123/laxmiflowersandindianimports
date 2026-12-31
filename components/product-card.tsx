@@ -6,8 +6,8 @@ import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { AddToCartButton } from '@/components/add-to-cart-button'
 import { productDetailHref } from '@/lib/product-links'
-import { Button } from '@/components/ui/button'
-import { ArrowRight, Store, Phone, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ProductDetailsLink } from '@/components/product-details-link'
+import { Store, Phone, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -107,11 +107,7 @@ export function ProductCard({ product, showCartButton = true }: ProductCardProps
                 className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm"
               />
             )}
-            <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
-              <Link href={productDetailHref(product.id)}>
-                View product details <ArrowRight data-icon="inline-end" aria-hidden="true" />
-              </Link>
-            </Button>
+            <ProductDetailsLink href={productDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
           </div>
         </div>
       </div>
