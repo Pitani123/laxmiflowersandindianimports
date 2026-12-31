@@ -18,52 +18,62 @@ export default async function RentalsPage() {
       <Navigation />
 
       <main className="flex-1">
-        <section className="relative bg-secondary py-16 lg:py-24">
+        <section className="relative bg-secondary py-8 sm:py-10 lg:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/products"
-              className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+              className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to All Products
             </Link>
-            <div className="grid items-center gap-10 lg:grid-cols-[1fr_360px]">
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
               <div>
-                <div className="mb-4 flex items-center gap-3 text-primary">
-                  <CalendarDays className="h-7 w-7" />
-                  <span className="text-sm font-semibold uppercase tracking-[0.2em]">Event Rentals</span>
+                <div className="mb-3 flex items-center gap-3 text-primary">
+                  <CalendarDays className="h-6 w-6" />
+                  <span className="text-sm font-semibold uppercase tracking-[0.2em]">Ceremony &amp; Celebration</span>
                 </div>
-                <h1 className="font-serif text-4xl font-bold text-foreground sm:text-5xl">Rentals</h1>
-                <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-                  Browse traditional wedding ritual items and event rentals for ceremonies and special occasions.
+                <h1 className="font-serif text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">Rentals</h1>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                  Traditional wedding ritual pieces and event essentials, ready for your next celebration.
                 </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Availability and pricing vary by item and event date. Call us to reserve what you need.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button asChild size="lg">
+                    <a href="#wedding-rentals">Browse Wedding Rentals</a>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <a href="tel:+14699889029">
+                      <Phone data-icon="inline-start" />
+                      Call for Pricing
+                    </a>
+                  </Button>
+                </div>
               </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg lg:aspect-[5/4]">
                 <WeddingRentalsCollage />
               </div>
             </div>
           </div>
         </section>
 
-        <section className="py-16 lg:py-24">
+        <section className="py-10 lg:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 flex flex-col gap-4 rounded-xl bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-2xl text-sm text-muted-foreground">
-                Rental availability and pricing depend on the item and event date. Contact us to reserve what you need.
-              </p>
-              <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <a href="tel:+14699889029">
-                  <Phone className="mr-2 h-4 w-4" />
-                  Call for Pricing
-                </a>
-              </Button>
-            </div>
-
             {weddingRentals.length > 0 && (
-              <section aria-labelledby="wedding-rentals-heading" className="mb-14">
-                <h2 id="wedding-rentals-heading" className="mb-6 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-                  Wedding Rentals
-                </h2>
+              <section id="wedding-rentals" aria-labelledby="wedding-rentals-heading" className="mb-14 scroll-mt-8">
+                <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Traditional ceremony pieces</p>
+                    <h2 id="wedding-rentals-heading" className="mt-1 font-serif text-3xl font-bold text-foreground sm:text-4xl">
+                      Wedding Rentals
+                    </h2>
+                  </div>
+                  <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                    Rent by the day; contact us to check availability and pricing.
+                  </p>
+                </div>
                 <ProductNotice variant="wedding-rentals" />
                 <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {weddingRentals.map((product) => <WeddingRentalCard key={product.id} product={product} />)}
@@ -71,11 +81,14 @@ export default async function RentalsPage() {
               </section>
             )}
 
-            <section aria-labelledby="event-rentals-heading">
+            <section id="event-rentals" aria-labelledby="event-rentals-heading" className="scroll-mt-8">
               {weddingRentals.length > 0 && (
-                <h2 id="event-rentals-heading" className="mb-6 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-                  Event Rentals
-                </h2>
+                <div className="mb-6">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">More for your gathering</p>
+                  <h2 id="event-rentals-heading" className="mt-1 font-serif text-3xl font-bold text-foreground sm:text-4xl">
+                    Event Rentals
+                  </h2>
+                </div>
               )}
               {products.length > 0 ? (
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
