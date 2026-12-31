@@ -5,6 +5,7 @@ import { WeddingGarlandsCollage } from "./wedding-garlands-collage"
 import { FreshFlowersCollage } from "./fresh-flowers-collage"
 import { FlowerBouquetCollage } from "./flower-bouquet-collage"
 import { LiveCountersCollage } from "./live-counters-collage"
+import { WeddingRentalsCollage } from "./wedding-rentals-collage"
 
 const categories = [
   {
@@ -60,7 +61,7 @@ const categories = [
   {
     name: "Rentals",
     href: "/products/rentals",
-    image: "/images/rentals-home.jpg",
+    image: "/images/rentals.jpg",
     description: "Rental items for events & ceremonies",
     subcategories: [],
   },
@@ -85,6 +86,8 @@ export function ProductCategories() {
                 <FlowerBouquetCollage />
               ) : category.name === "Live Counters" ? (
                 <LiveCountersCollage />
+              ) : category.name === "Rentals" ? (
+                <WeddingRentalsCollage />
               ) : (
                 <Image
                   src={category.image}
