@@ -10,6 +10,7 @@ type ProductOption = {
   id: string
   label: string
   priceInCents: number
+  cartItemId: string
 }
 
 interface ProductDetailAddToCartProps {
@@ -19,7 +20,6 @@ interface ProductDetailAddToCartProps {
   imageUrl: string | null
   category: string
   options: ProductOption[]
-  cartVariantBaseId?: string
 }
 
 function formatPrice(priceInCents: number) {
@@ -33,7 +33,6 @@ export function ProductDetailAddToCart({
   imageUrl,
   category,
   options,
-  cartVariantBaseId,
 }: ProductDetailAddToCartProps) {
   const [selectedOptionId, setSelectedOptionId] = useState(options[0]?.id ?? '')
   const selectedOption = options.find((option) => option.id === selectedOptionId)
@@ -41,9 +40,7 @@ export function ProductDetailAddToCart({
   if (!selectedOption) return null
 
   const cartProduct: CartProduct = {
-    id: cartVariantBaseId
-      ? `${cartVariantBaseId}-${selectedOption.id}-`
-      : `${productId}-${selectedOption.id}`,
+    id: selectedOption.cartItemId,
     name: `${productName} - ${selectedOption.label}`,
     description,
     priceInCents: selectedOption.priceInCents,

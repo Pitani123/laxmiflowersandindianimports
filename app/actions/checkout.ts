@@ -2,6 +2,7 @@
 
 import Stripe from 'stripe'
 import { createOrder } from '@/lib/db-orders'
+import { resolveCartItems } from '@/lib/cart-pricing'
 import { headers } from 'next/headers'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
@@ -23,14 +24,15 @@ interface CheckoutInput {
 
 export async function createCheckoutSession(input: CheckoutInput): Promise<{ clientSecret?: string; error?: string }> {
   try {
-    // Calculate total
-    const totalInCents = input.items.reduce(
-      (sum, item) => sum + item.priceInCents * item.quantity, 
-      0
+    const pricedItems = await resolveCartItems(input.items)
+    if (!pricedItems) return { error: 'Your cart contains invalid or unavailable items.' }
+
+    const totalInCents = pricedItems.reduce(
+      (sum, item) => sum + item.priceInCents * item.quantity,
+      0,
     )
 
-    // Create line items for Stripe
-    const lineItems = input.items.map(item => ({
+    const lineItems = pricedItems.map(item => ({
       price_data: {
         currency: 'usd',
         product_data: {
@@ -46,7 +48,7 @@ export async function createCheckoutSession(input: CheckoutInput): Promise<{ cli
     const origin = headersList.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
     // Create order in database first
-    const orderItems = input.items.map(item => ({
+    const orderItems = pricedItems.map(item => ({
       product_id: item.productId,
       product_name: item.productName,
       quantity: item.quantity,

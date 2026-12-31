@@ -100,7 +100,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       imageUrl={product.images[0] ?? null}
                       category={product.cartCategory ?? product.category}
                       options={product.cartOptions}
-                      cartVariantBaseId={product.cartVariantBaseId}
                     />
                   ) : (
                     <Link href={product.categoryHref} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">

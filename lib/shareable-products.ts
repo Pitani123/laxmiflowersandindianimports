@@ -17,8 +17,7 @@ export type ShareableProduct = {
   categoryHref: string
   priceLabel: string
   priceOptions?: { label: string; price: string }[]
-  cartOptions?: { id: string; label: string; priceInCents: number }[]
-  cartVariantBaseId?: string
+  cartOptions?: { id: string; label: string; priceInCents: number; cartItemId: string }[]
   cartCategory?: string
   cartProduct?: CartProduct
   features?: string[]
@@ -61,10 +60,9 @@ function fromDbProduct(product: DBProduct): ShareableProduct {
       ? Array.from({ length: 6 }, (_, index) => {
           const feet = index + 1
           const priceInCents = feet === 5 ? 6500 : feet === 6 ? 7800 : (product.price_per_foot_in_cents ?? 1200) * feet
-          return { id: `${feet}ft`, label: `${feet} ft`, priceInCents }
+          return { id: `${feet}ft`, label: `${feet} ft`, priceInCents, cartItemId: `${product.id}-${feet}ft` }
         })
       : undefined,
-    cartVariantBaseId: product.category === 'pooja-garlands' ? product.id : undefined,
     cartCategory: product.category,
     cartProduct: {
       id: product.id,
@@ -98,8 +96,12 @@ export async function getShareableProduct(id: string): Promise<ShareableProduct 
       categoryHref: '/products/wedding/wedding-garlands',
       priceLabel: `Starting at ${formatPrice(garland.sizes[0]?.priceInCents ?? 0)}`,
       priceOptions: garland.sizes.map((size) => ({ label: size.label, price: formatPrice(size.priceInCents) })),
-      cartOptions: garland.sizes.map(({ id, label, priceInCents }) => ({ id, label, priceInCents })),
-      cartVariantBaseId: garland.id,
+      cartOptions: garland.sizes.map(({ id, label, priceInCents }) => ({
+        id,
+        label,
+        priceInCents,
+        cartItemId: `${garland.id}-${id}-`,
+      })),
       cartCategory: 'garlands',
     }
   }
@@ -117,9 +119,13 @@ export async function getShareableProduct(id: string): Promise<ShareableProduct 
       categoryHref: '/products/wedding/india-wedding-garlands',
       priceLabel: `Starting at ${formatPrice(garland.sizes[0]?.priceInCents ?? 0)}`,
       priceOptions: garland.sizes.map((size) => ({ label: size.label, price: formatPrice(size.priceInCents) })),
-      cartOptions: garland.sizes.map(({ id, label, priceInCents }) => ({ id, label, priceInCents })),
-      cartVariantBaseId: garland.id,
-      cartCategory: 'india-wedding-garlands',
+      cartOptions: garland.sizes.map(({ id, label, priceInCents }) => ({
+        id,
+        label,
+        priceInCents,
+        cartItemId: `${garland.id}-${id}-`,
+      })),
+      cartCategory: 'garlands',
     }
   }
 
@@ -151,8 +157,12 @@ export async function getShareableProduct(id: string): Promise<ShareableProduct 
       categoryHref: '/products/wedding/camphor-garlands',
       priceLabel: `Starting at ${formatPrice(garland.sizes[0]?.priceInCents ?? 0)}`,
       priceOptions: garland.sizes.map((size) => ({ label: size.label, price: formatPrice(size.priceInCents) })),
-      cartOptions: garland.sizes.map(({ id, label, priceInCents }) => ({ id, label, priceInCents })),
-      cartVariantBaseId: garland.id,
+      cartOptions: garland.sizes.map(({ id, label, priceInCents }) => ({
+        id,
+        label,
+        priceInCents,
+        cartItemId: `${garland.id}-${id}-`,
+      })),
       cartCategory: 'camphor-garlands',
     }
   }
@@ -194,8 +204,12 @@ export async function getShareableProduct(id: string): Promise<ShareableProduct 
       categoryHref: '/products/wedding/wedding-accessories',
       priceLabel: `Starting at ${formatPrice(product.sizes[0]?.priceInCents ?? 0)}`,
       priceOptions: product.sizes.map((size) => ({ label: size.label, price: formatPrice(size.priceInCents) })),
-      cartOptions: product.sizes.map(({ id, label, priceInCents }) => ({ id, label, priceInCents })),
-      cartVariantBaseId: product.id,
+      cartOptions: product.sizes.map(({ id, label, priceInCents }) => ({
+        id,
+        label,
+        priceInCents,
+        cartItemId: `${product.id}-${id}`,
+      })),
       cartCategory: 'wedding-accessories',
       features: [product.potSize, ...(product.customizable ? ['Colors customizable'] : [])],
     }
