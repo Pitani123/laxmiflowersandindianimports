@@ -18,42 +18,43 @@ export default async function RentalsPage() {
       <Navigation />
 
       <main className="flex-1">
-        <section className="relative bg-secondary py-8 sm:py-10 lg:py-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/products"
-              className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to All Products
-            </Link>
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-              <div>
-                <div className="mb-3 flex items-center gap-3 text-primary">
-                  <CalendarDays className="h-6 w-6" />
-                  <span className="text-sm font-semibold uppercase tracking-[0.2em]">Ceremony &amp; Celebration</span>
+        <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
+          <WeddingRentalsCollage />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-transparent" />
+          <div className="absolute inset-0 flex items-end">
+            <div className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8">
+              <Link
+                href="/products"
+                className="mb-4 inline-flex items-center gap-2 text-sm text-card/80 hover:text-card"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to All Products
+              </Link>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div className="max-w-2xl">
+                  <div className="mb-3 flex items-center gap-3 text-card/80">
+                    <CalendarDays className="h-6 w-6" />
+                    <span className="text-sm font-semibold uppercase tracking-[0.2em]">Ceremony &amp; Celebration</span>
+                  </div>
+                  <h1 className="font-serif text-4xl font-bold text-card sm:text-5xl">Rentals</h1>
+                  <p className="mt-2 text-base text-card/85 sm:text-lg">
+                    Traditional wedding ritual pieces and event essentials, ready for your next celebration.
+                  </p>
+                  <p className="mt-2 text-sm text-card/75">
+                    Availability and pricing vary by item and event date. Call us to reserve what you need.
+                  </p>
                 </div>
-                <h1 className="font-serif text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">Rentals</h1>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                  Traditional wedding ritual pieces and event essentials, ready for your next celebration.
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Availability and pricing vary by item and event date. Call us to reserve what you need.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-3 sm:shrink-0">
                   <Button asChild size="lg">
                     <a href="#wedding-rentals">Browse Wedding Rentals</a>
                   </Button>
-                  <Button asChild size="lg" variant="outline">
+                  <Button asChild size="lg" variant="secondary">
                     <a href="tel:+14699889029">
                       <Phone data-icon="inline-start" />
                       Call for Pricing
                     </a>
                   </Button>
                 </div>
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg lg:aspect-[5/4]">
-                <WeddingRentalsCollage />
               </div>
             </div>
           </div>
