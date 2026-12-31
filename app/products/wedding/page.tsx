@@ -166,7 +166,7 @@ export default function WeddingPage() {
                       <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary">
                         <IconComponent className="h-6 w-6 text-primary-foreground" />
                       </div>
-                      <h3 className="font-serif text-2xl font-bold text-card">{category.name}</h3>
+                      <h3 className="font-serif text-2xl font-bold text-card">View {category.name}</h3>
                       <p className="mt-1 text-sm text-card/80">{category.description}</p>
                     </div>
                   </Link>
