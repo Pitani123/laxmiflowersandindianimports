@@ -20,6 +20,7 @@ export interface Garland {
   images: string[] // Array of image URLs (supports multiple images)
   videoUrl?: string // Optional video URL for future use
   sizes: GarlandSize[] // Available sizes with prices
+  availableExtras?: string[]
   category?: string // Optional category for filtering (e.g., "wedding-accessories")
   //availableExtras: string[] // IDs of extras that can be added
 }

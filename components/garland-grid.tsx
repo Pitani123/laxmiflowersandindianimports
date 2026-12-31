@@ -6,15 +6,17 @@ import { Button } from '@/components/ui/button'
 import { Loader2 } from 'lucide-react'
 import { useInfiniteScroll } from '@/hooks/use-infinite-scroll'
 import type { Garland } from '@/lib/garlands-data'
+import { usaGarlandDetailHref } from '@/lib/product-links'
 
 interface GarlandGridProps {
   garlands: Garland[]
   /** How many cards to show initially and to reveal on each "Load More" click. */
   batchSize?: number
   onAllDisplayed?: () => void
+  detailHref?: (id: string) => string
 }
 
-export function GarlandGrid({ garlands, batchSize = 12, onAllDisplayed }: GarlandGridProps) {
+export function GarlandGrid({ garlands, batchSize = 12, onAllDisplayed, detailHref = usaGarlandDetailHref }: GarlandGridProps) {
   const [visibleCount, setVisibleCount] = useState(batchSize)
 
   const visibleGarlands = garlands.slice(0, visibleCount)
@@ -37,7 +39,7 @@ export function GarlandGrid({ garlands, batchSize = 12, onAllDisplayed }: Garlan
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visibleGarlands.map((garland) => (
-          <GarlandCard key={garland.id} garland={garland} />
+          <GarlandCard key={garland.id} garland={garland} detailHref={detailHref} />
         ))}
       </div>
 

@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { DecorativeCoconut, formatPrice } from '@/lib/decorative-coconuts-data'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { ShoppingBag, Check, ChevronLeft, ChevronRight, X, ZoomIn, Palette } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
 import { cn } from '@/lib/utils'
+import { decorativeCoconutDetailHref } from '@/lib/product-links'
 
 interface DecorativeCoconutCardProps {
   coconut: DecorativeCoconut
@@ -122,7 +124,9 @@ export function DecorativeCoconutCard({ coconut }: DecorativeCoconutCardProps) {
 
       <div className="p-5">
         {/* Name & Description */}
-        <h3 className="font-serif text-lg font-bold text-foreground">{coconut.name}</h3>
+        <h3 className="font-serif text-lg font-bold text-foreground">
+          <Link href={decorativeCoconutDetailHref(coconut.id)} className="hover:text-primary hover:underline">{coconut.name}</Link>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground line-clamp-3">{coconut.description}</p>
         
         {/* Customization Notice */}
@@ -163,6 +167,9 @@ export function DecorativeCoconutCard({ coconut }: DecorativeCoconutCardProps) {
             </>
           )}
         </Button>
+        <Link href={decorativeCoconutDetailHref(coconut.id)} className="mt-4 inline-flex items-center text-sm font-medium text-primary hover:underline">
+          View product details
+        </Link>
       </div>
 
       {/* Lightbox Dialog */}

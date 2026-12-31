@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -10,6 +11,7 @@ import { ShoppingBag, Check, X, ZoomIn, Phone } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { useCart } from '@/lib/cart-context'
 import { cn } from '@/lib/utils'
+import { productDetailHref } from '@/lib/product-links'
 
 const poojaGarlandSizes = [
   { id: "1ft", label: "1 ft" },
@@ -115,7 +117,9 @@ export function PoojaGarlandCard({ product }: PoojaGarlandCardProps) {
 
       <div className="p-5">
         {/* Name & Store Contact */}
-        <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+        <h3 className="font-serif text-lg font-bold text-foreground">
+          <Link href={productDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
+        </h3>
         {isCallForPricing ? (
           <>
             <p className="mt-1 text-sm text-muted-foreground">{product.description}</p>
@@ -201,6 +205,9 @@ export function PoojaGarlandCard({ product }: PoojaGarlandCardProps) {
         </Button>
         </>
         )}
+        <Link href={productDetailHref(product.id)} className="mt-4 inline-flex items-center text-sm font-medium text-primary hover:underline">
+          View product details
+        </Link>
       </div>
     </div>
   )

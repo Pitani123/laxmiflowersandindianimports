@@ -2,13 +2,15 @@
 
 import { useState, useMemo } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { WeddingRental } from '@/lib/wedding-rentals-data'
-import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { weddingRentalDetailHref } from '@/lib/product-links'
 
 function formatPricePerDay(_priceInCents: number): string {
   return 'Call Store for Pricing'
@@ -64,12 +66,16 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
           </div>
         </div>
         <div className="p-5">
-          <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+          <h3 className="font-serif text-lg font-bold text-foreground">
+            <Link href={weddingRentalDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
+          </h3>
           <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
           <div className="mt-3 flex items-center justify-between">
             <span className="text-lg font-bold text-primary">{formatPricePerDay(product.pricePerDayInCents)}</span>
           </div>
-
+          <Link href={weddingRentalDetailHref(product.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+            View product details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
 

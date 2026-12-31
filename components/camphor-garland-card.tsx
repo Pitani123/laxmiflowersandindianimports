@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { CamphorGarland, CamphorGarlandExtra, getCamphorExtrasByIds, formatCamphorPrice } from '@/lib/camphor-garlands-data'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -11,6 +12,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { ShoppingBag, Check, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
 import { cn } from '@/lib/utils'
+import { camphorGarlandDetailHref } from '@/lib/product-links'
 
 interface CamphorGarlandCardProps {
   garland: CamphorGarland
@@ -155,7 +157,9 @@ export function CamphorGarlandCard({ garland }: CamphorGarlandCardProps) {
 
       <div className="p-5">
         {/* Name & Description */}
-        <h3 className="font-serif text-lg font-bold text-foreground">{garland.name}</h3>
+        <h3 className="font-serif text-lg font-bold text-foreground">
+          <Link href={camphorGarlandDetailHref(garland.id)} className="hover:text-primary hover:underline">{garland.name}</Link>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{garland.description}</p>
         <p className="mt-1 text-xs italic text-muted-foreground/70">Color customizations available</p>
 
@@ -258,6 +262,9 @@ export function CamphorGarlandCard({ garland }: CamphorGarlandCardProps) {
             </>
           )}
         </Button>
+        <Link href={camphorGarlandDetailHref(garland.id)} className="mt-4 inline-flex items-center text-sm font-medium text-primary hover:underline">
+          View product details
+        </Link>
       </div>
 
       {/* Lightbox Dialog */}

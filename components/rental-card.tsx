@@ -1,9 +1,11 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { Button } from '@/components/ui/button'
-import { Phone } from 'lucide-react'
+import { productDetailHref } from '@/lib/product-links'
+import { ArrowRight, Phone } from 'lucide-react'
 
 interface RentalCardProps {
   product: DBProduct
@@ -27,7 +29,9 @@ export function RentalCard({ product }: RentalCardProps) {
       </div>
       
       <div className="p-5">
-        <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+        <h3 className="font-serif text-lg font-bold text-foreground">
+          <Link href={productDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         
         {/* Contact for Price */}
@@ -37,6 +41,9 @@ export function RentalCard({ product }: RentalCardProps) {
             Call for Pricing
           </a>
         </Button>
+        <Link href={productDetailHref(product.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          View product details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   )
