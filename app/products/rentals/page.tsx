@@ -61,9 +61,6 @@ export default async function RentalsPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {weddingRentals.length > 0 && (
               <section id="wedding-rentals" aria-label="Wedding rental collection" className="mb-14 scroll-mt-8">
-                <p className="mb-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-                  Rent by the day; contact us to check availability and pricing.
-                </p>
                 <ProductNotice variant="wedding-rentals" />
                 <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {weddingRentals.map((product) => <WeddingRentalCard key={product.id} product={product} />)}
