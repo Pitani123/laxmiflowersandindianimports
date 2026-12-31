@@ -97,7 +97,7 @@ export function ProductCategories() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-4">
                 <h3 className="font-serif text-xl font-bold text-white">
-                  {category.name}
+                  View {category.name}
                 </h3>
                 <p className="mt-1 text-sm text-white/80">{category.description}</p>
               </div>
