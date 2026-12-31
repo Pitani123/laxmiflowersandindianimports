@@ -60,7 +60,7 @@ const categories = [
   {
     name: "Rentals",
     href: "/products/rentals",
-    image: "/images/rentals.jpg",
+    image: "/images/rentals-home.jpg",
     description: "Rental items for events & ceremonies",
     subcategories: [],
   },
