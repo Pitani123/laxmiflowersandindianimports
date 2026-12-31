@@ -114,7 +114,7 @@ export function ProductCategories() {
                     href={sub.href}
                     className="inline-flex items-center rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                   >
-                    {sub.name}
+                    View {sub.name}
                   </Link>
                 ))}
               </div>
