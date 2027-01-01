@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button"
 
 export default async function RentalsPage() {
   const products = await getProductsByCategory("rentals")
+  const roluRokali = products.find((product) => product.id === "rental-020")
+  const eventProducts = products.filter((product) => product.id !== "rental-020")
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -63,15 +65,16 @@ export default async function RentalsPage() {
               <section id="wedding-rentals" aria-label="Wedding rental collection" className="mb-10 scroll-mt-8">
                 <ProductNotice variant="wedding-rentals" />
                 <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {roluRokali && <RentalCard key={roluRokali.id} product={roluRokali} />}
                   {weddingRentals.map((product) => <WeddingRentalCard key={product.id} product={product} />)}
                 </div>
               </section>
             )}
 
             <section id="event-rentals" aria-label="Event rental products" className="scroll-mt-8">
-              {products.length > 0 ? (
+              {eventProducts.length > 0 ? (
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {products.map((product) => <RentalCard key={product.id} product={product} />)}
+                  {eventProducts.map((product) => <RentalCard key={product.id} product={product} />)}
                 </div>
               ) : weddingRentals.length === 0 ? (
                 <div className="rounded-xl bg-secondary p-12 text-center">
