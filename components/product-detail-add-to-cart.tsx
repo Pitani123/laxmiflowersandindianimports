@@ -1,6 +1,7 @@
 'use client'
 
 import { AddToCartButton } from '@/components/add-to-cart-button'
+import { CopyProductLink } from '@/components/copy-product-link'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import type { CartProduct } from '@/lib/types'
@@ -74,7 +75,10 @@ export function ProductDetailAddToCart({
           })}
         </RadioGroup>
       </fieldset>
-      <AddToCartButton product={cartProduct} className="mt-4 w-full sm:w-auto" />
+      <div className="mt-4 flex w-full flex-nowrap gap-3">
+        <AddToCartButton product={cartProduct} className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
+        <CopyProductLink className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
+      </div>
     </div>
   )
 }

@@ -109,19 +109,21 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
               )}
 
-              <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex w-full flex-nowrap gap-3">
                 {canAddToCart && product.cartProduct && !product.cartOptions?.length ? (
-                  <AddToCartButton product={product.cartProduct} className="w-full sm:w-auto" />
+                  <AddToCartButton product={product.cartProduct} className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
                 ) : product.preOrderOnly ? (
-                  <Button asChild className="w-full sm:w-auto">
+                  <Button asChild className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm">
                     <a href="tel:+14699889029"><Phone aria-hidden="true" />Call to pre-order</a>
                   </Button>
                 ) : usesSizeOptions ? null : (
-                  <Button asChild className="w-full sm:w-auto">
+                  <Button asChild className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm">
                     <a href="tel:+14699889029"><Phone aria-hidden="true" />Call for Pricing</a>
                   </Button>
                 )}
-                <CopyProductLink />
+                {!product.cartOptions?.length && (
+                  <CopyProductLink className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
+                )}
               </div>
             </div>
           </div>
