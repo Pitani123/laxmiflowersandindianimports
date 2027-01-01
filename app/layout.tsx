@@ -4,7 +4,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { CartProvider } from '@/lib/cart-context'
 import { CartDrawer } from '@/components/cart-drawer'
 import { WhatsAppChat } from '@/components/whatsapp-chat'
-import { HomeShortcut } from '@/components/home-shortcut'
 import { BackToTop } from '@/components/back-to-top'
 import './globals.css'
 
@@ -52,7 +51,6 @@ export default function RootLayout({
         <CartProvider>
           {children}
           <CartDrawer />
-          <HomeShortcut />
           <BackToTop />
           <WhatsAppChat />
         </CartProvider>
