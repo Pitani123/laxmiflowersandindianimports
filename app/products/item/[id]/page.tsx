@@ -15,6 +15,12 @@ type ProductPageProps = {
   params: Promise<{ id: string }>
 }
 
+const garlandCategoryHrefs = new Set([
+  '/products/fresh-flowers/pooja-garlands',
+  '/products/wedding/wedding-garlands',
+  '/products/wedding/india-wedding-garlands',
+])
+
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const product = await getShareableProduct((await params).id)
   if (!product) return { title: 'Product not found | Laxmi Flowers' }
@@ -36,6 +42,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   if (!product) notFound()
 
   const usesSizeOptions = Boolean(product.priceOptions?.length)
+  const showAvailableOptions = !garlandCategoryHrefs.has(product.categoryHref)
   const canAddToCart = Boolean(
     product.cartProduct &&
       product.cartProduct.priceInCents > 0 &&
@@ -82,16 +89,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               )}
 
               {product.priceOptions && product.priceOptions.length > 0 && (
-                <div className="mt-8 w-full border-y border-border py-5">
-                  <h2 className="text-sm font-semibold text-foreground">Available options</h2>
-                  <ul className="mt-3 divide-y divide-border">
-                    {product.priceOptions.map((option) => (
-                      <li key={option.label} className="flex items-center justify-between gap-4 py-3 text-sm">
-                        <span className="text-muted-foreground">{option.label}</span>
-                        <span className="font-semibold text-foreground">{option.price}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div
+                  className={
+                    showAvailableOptions
+                      ? 'mt-8 w-full border-y border-border py-5'
+                      : 'mt-8 w-full'
+                  }
+                >
+                  {showAvailableOptions && (
+                    <>
+                      <h2 className="text-sm font-semibold text-foreground">Available options</h2>
+                      <ul className="mt-3 divide-y divide-border">
+                        {product.priceOptions.map((option) => (
+                          <li key={option.label} className="flex items-center justify-between gap-4 py-3 text-sm">
+                            <span className="text-muted-foreground">{option.label}</span>
+                            <span className="font-semibold text-foreground">{option.price}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   {product.cartOptions?.length ? (
                     <ProductDetailAddToCart
                       productId={product.id}
