@@ -49,7 +49,7 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
     <>
       <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg">
         <div
-          className="relative aspect-[4/3] cursor-pointer"
+          className="relative aspect-[4/3] cursor-pointer overflow-hidden bg-muted"
           onClick={handleOpenImage}
         >
           <Image

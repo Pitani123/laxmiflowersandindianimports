@@ -16,7 +16,7 @@ export function RentalCard({ product }: RentalCardProps) {
   return (
     <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg">
       {/* Image Container - Better aspect ratio for rental items */}
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <Image
           src={product.image_url || '/images/placeholder.jpg'}
           alt={product.name}
