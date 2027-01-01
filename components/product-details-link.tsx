@@ -11,10 +11,10 @@ interface ProductDetailsLinkProps {
 export function ProductDetailsLink({ href, className }: ProductDetailsLinkProps) {
   return (
     <>
-      <CopyProductLink href={href} iconOnly className="shrink-0" />
       <Button asChild className={cn('w-full min-w-0', className)}>
         <Link href={href}>View Product Details</Link>
       </Button>
+      <CopyProductLink href={href} iconOnly className="shrink-0" />
     </>
   )
 }

@@ -59,7 +59,7 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-            For Rent
+            Per Day Rental
           </span>
           <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all group-hover:bg-black/20 group-hover:opacity-100">
             <div className="rounded-full bg-white/90 p-2">

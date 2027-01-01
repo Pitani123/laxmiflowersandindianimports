@@ -139,7 +139,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   </Button>
                 )}
                 {!product.cartOptions?.length && (
-                  <CopyProductLink iconOnly className="shrink-0" />
+                  <CopyProductLink className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
                 )}
               </div>
             </div>

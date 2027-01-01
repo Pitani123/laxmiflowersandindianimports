@@ -77,7 +77,7 @@ export function ProductDetailAddToCart({
       </fieldset>
       <div className="mt-4 flex w-full flex-nowrap gap-3">
         <AddToCartButton product={cartProduct} className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
-        <CopyProductLink iconOnly className="shrink-0" />
+        <CopyProductLink className="min-w-0 flex-1 px-1 text-xs sm:px-4 sm:text-sm" />
       </div>
     </div>
   )
