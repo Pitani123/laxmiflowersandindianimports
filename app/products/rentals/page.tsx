@@ -1,71 +1,88 @@
-import Image from "next/image"
 import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { RentalCard } from "@/components/rental-card"
+import { WeddingRentalCard } from "@/components/wedding-rental-card"
+import { WeddingRentalsCollage } from "@/components/wedding-rentals-collage"
+import { weddingRentals } from "@/lib/wedding-rentals-data"
 import { getProductsByCategory } from "@/lib/db-products"
+import { ProductNotice } from "@/components/product-notice"
 import { ArrowLeft, CalendarDays, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default async function RentalsPage() {
   const products = await getProductsByCategory("rentals")
+  const roluRokali = products.find((product) => product.id === "rental-020")
+  const eventProducts = products.filter((product) => product.id !== "rental-020")
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Navigation />
 
       <main className="flex-1">
-        <section className="relative bg-secondary py-16 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/products"
-              className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to All Products
-            </Link>
-            <div className="grid items-center gap-10 lg:grid-cols-[1fr_360px]">
-              <div>
-                <div className="mb-4 flex items-center gap-3 text-primary">
-                  <CalendarDays className="h-7 w-7" />
-                  <span className="text-sm font-semibold uppercase tracking-[0.2em]">Event Rentals</span>
+        <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
+          <WeddingRentalsCollage />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-transparent" />
+          <div className="absolute inset-0 flex items-end">
+            <div className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8">
+              <Link
+                href="/products"
+                className="mb-4 inline-flex items-center gap-2 text-sm text-card/80 hover:text-card"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to All Products
+              </Link>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div className="max-w-2xl">
+                  <div className="mb-3 flex items-center gap-3 text-card/80">
+                    <CalendarDays className="h-6 w-6" />
+                    <span className="text-sm font-semibold uppercase tracking-[0.2em]">Ceremony &amp; Celebration</span>
+                  </div>
+                  <h1 className="font-serif text-4xl font-bold text-card sm:text-5xl">Rentals</h1>
+                  <p className="mt-2 text-base text-card/85 sm:text-lg">
+                    Traditional wedding ritual pieces and event essentials, ready for your next celebration.
+                  </p>
+                  <p className="mt-2 text-sm text-card/75">
+                    Availability and pricing vary by item and event date. Call us to reserve what you need.
+                  </p>
                 </div>
-                <h1 className="font-serif text-4xl font-bold text-foreground sm:text-5xl">Rentals</h1>
-                <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-                  Browse our general event rental collection for celebrations, ceremonies, and special occasions.
-                </p>
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
-                <Image src="/images/rentals.jpg" alt="Event rental items" fill className="object-cover" priority />
+                <div className="flex flex-wrap gap-3 sm:shrink-0">
+                  <Button asChild size="lg" variant="secondary">
+                    <a href="tel:+14699889029">
+                      <Phone data-icon="inline-start" />
+                      Call for Pricing
+                    </a>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="py-16 lg:py-24">
+        <section className="py-8 lg:py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 flex flex-col gap-4 rounded-xl bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-2xl text-sm text-muted-foreground">
-                Rental availability and pricing depend on the item and event date. Contact us to reserve what you need.
-              </p>
-              <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <a href="tel:+14699889029">
-                  <Phone className="mr-2 h-4 w-4" />
-                  Call for Pricing
-                </a>
-              </Button>
-            </div>
-
-            {products.length > 0 ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {products.map((product) => <RentalCard key={product.id} product={product} />)}
-              </div>
-            ) : (
-              <div className="rounded-xl bg-secondary p-12 text-center">
-                <h2 className="font-serif text-2xl font-semibold text-foreground">Rental collection coming soon</h2>
-                <p className="mt-2 text-muted-foreground">Call us to ask about available event rental items.</p>
-              </div>
+            {weddingRentals.length > 0 && (
+              <section id="wedding-rentals" aria-label="Wedding rental collection" className="mb-10 scroll-mt-8">
+                <ProductNotice variant="wedding-rentals" />
+                <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {roluRokali && <RentalCard key={roluRokali.id} product={roluRokali} />}
+                  {weddingRentals.map((product) => <WeddingRentalCard key={product.id} product={product} />)}
+                </div>
+              </section>
             )}
+
+            <section id="event-rentals" aria-label="Event rental products" className="scroll-mt-8">
+              {eventProducts.length > 0 ? (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {eventProducts.map((product) => <RentalCard key={product.id} product={product} />)}
+                </div>
+              ) : weddingRentals.length === 0 ? (
+                <div className="rounded-xl bg-secondary p-12 text-center">
+                  <h2 className="font-serif text-2xl font-semibold text-foreground">Rental collection coming soon</h2>
+                  <p className="mt-2 text-muted-foreground">Call us to ask about available event rental items.</p>
+                </div>
+              ) : null}
+            </section>
           </div>
         </section>
       </main>

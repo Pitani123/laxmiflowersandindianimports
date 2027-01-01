@@ -2,6 +2,9 @@
 
 import { useState, useMemo } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
+import { Button } from '@/components/ui/button'
 import { WeddingRental } from '@/lib/wedding-rentals-data'
 import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
@@ -9,9 +12,10 @@ import {
   DialogContent,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { weddingRentalDetailHref } from '@/lib/product-links'
 
 function formatPricePerDay(_priceInCents: number): string {
-  return 'Call Store for Pricing'
+  return 'Call for Pricing'
 }
 
 interface WeddingRentalCardProps {
@@ -45,7 +49,7 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
     <>
       <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg">
         <div
-          className="relative aspect-[4/3] cursor-pointer"
+          className="relative aspect-[4/3] cursor-pointer overflow-hidden bg-muted"
           onClick={handleOpenImage}
         >
           <Image
@@ -55,7 +59,7 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-            For Rent
+            Per Day Rental
           </span>
           <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all group-hover:bg-black/20 group-hover:opacity-100">
             <div className="rounded-full bg-white/90 p-2">
@@ -64,12 +68,16 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
           </div>
         </div>
         <div className="p-5">
-          <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+          <h3 className="font-serif text-lg font-bold text-foreground">
+            <Link href={weddingRentalDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
+          </h3>
           <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-lg font-bold text-primary">{formatPricePerDay(product.pricePerDayInCents)}</span>
+          <div className="mt-4 flex gap-2">
+            <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+              <a href="tel:+14699889029">Call for Pricing</a>
+            </Button>
+            <ProductDetailsLink href={weddingRentalDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
           </div>
-
         </div>
       </div>
 

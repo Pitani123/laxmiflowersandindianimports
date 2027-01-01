@@ -7,7 +7,7 @@ import { DBProduct, CartProduct } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 
 interface AddToCartButtonProps {
-  product: DBProduct
+  product: DBProduct | CartProduct
   className?: string
   variant?: 'default' | 'outline' | 'secondary'
 }
@@ -33,15 +33,16 @@ export function AddToCartButton({ product, className, variant = 'default' }: Add
   }
 
   const handleAddToCart = () => {
-    // Convert DBProduct to CartProduct
-    const cartProduct: CartProduct = {
-      id: product.id,
-      name: product.name,
-      description: product.description,
-      priceInCents: product.price_in_cents,
-      imageUrl: product.image_url,
-      category: product.category,
-    }
+    const cartProduct: CartProduct = 'price_in_cents' in product
+      ? {
+          id: product.id,
+          name: product.name,
+          description: product.description,
+          priceInCents: product.price_in_cents,
+          imageUrl: product.image_url,
+          category: product.category,
+        }
+      : product
     addItem(cartProduct)
     setIsAdded(true)
     setTimeout(() => setIsAdded(false), 2000)

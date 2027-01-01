@@ -7,14 +7,10 @@ const promotion = {
   href: "/products/wedding/wedding-garlands",
 };
 
-const sellWhatsappMessage =
-  "Hi Laxmi Flowers, I would like to sell my used wedding items. I will send photos and videos for a quote.";
-
 const sellPromotion = {
   eyebrow: "Thinking of selling your wedding items?",
   headline: "Brought traditional wedding items from India?",
-  body: "Send us photos and videos of your used pieces and get a price. We buy from anywhere in the US.",
-  href: `https://wa.me/14699889029?text=${encodeURIComponent(sellWhatsappMessage)}`,
+  body: "We buy used traditional wedding items from anywhere in the US.",
 };
 
 const garlandPrices = [
@@ -123,15 +119,6 @@ export function PromotionsBanner() {
               {sellPromotion.body}
             </p>
           </div>
-          <a
-            href={sellPromotion.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            Send Photos on WhatsApp
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
         </div>
       </div>
     </section>

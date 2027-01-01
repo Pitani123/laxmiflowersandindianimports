@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { ProductDetailsLink } from '@/components/product-details-link'
 import { HairAccessory } from '@/lib/hair-accessories-data'
 import { X, ZoomIn, ChevronLeft, ChevronRight, ShoppingBag, Check } from 'lucide-react'
 import {
@@ -12,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { useCart } from '@/lib/cart-context'
 import { cn } from '@/lib/utils'
+import { hairAccessoryDetailHref } from '@/lib/product-links'
 
 function formatPrice(priceInCents: number): string {
   return `$${(priceInCents / 100).toFixed(2)}`
@@ -80,34 +83,38 @@ export function HairAccessoryCard({ product }: HairAccessoryCardProps) {
           </div>
         </div>
         <div className="p-5">
-          <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+          <h3 className="font-serif text-lg font-bold text-foreground">
+            <Link href={hairAccessoryDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
+          </h3>
           <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
           <div className="mt-3 flex items-center justify-between">
             <span className="text-lg font-bold text-primary">{formatPrice(product.priceInCents)}</span>
           </div>
           
-          {/* Add to Cart Button */}
-          <Button
-            onClick={handleAddToCart}
-            className={cn(
-              "mt-4 w-full transition-all",
-              isAdded 
-                ? "bg-green-600 hover:bg-green-600" 
-                : "bg-primary hover:bg-primary/90"
-            )}
-          >
-            {isAdded ? (
-              <>
-                <Check className="mr-2 h-4 w-4" />
-                Added to Cart
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="mr-2 h-4 w-4" />
-                Add to Cart
-              </>
-            )}
-          </Button>
+          <div className="mt-4 flex gap-2">
+            <Button
+              onClick={handleAddToCart}
+              className={cn(
+                "min-w-0 flex-1 px-2 text-xs transition-all sm:px-4 sm:text-sm",
+                isAdded
+                  ? "bg-green-600 hover:bg-green-600"
+                  : "bg-primary hover:bg-primary/90"
+              )}
+            >
+              {isAdded ? (
+                <>
+                  <Check data-icon="inline-start" />
+                  Added to Cart
+                </>
+              ) : (
+                <>
+                  <ShoppingBag data-icon="inline-start" />
+                  Add to Cart
+                </>
+              )}
+            </Button>
+          <ProductDetailsLink href={hairAccessoryDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
+          </div>
         </div>
       </div>
 

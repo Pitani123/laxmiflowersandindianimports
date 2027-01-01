@@ -3,7 +3,6 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 
-import { Store } from "lucide-react"
 import { ProductNotice } from "@/components/product-notice"
 import { WeddingCollage } from "@/components/wedding-collage"
 import { WeddingRentalsCollage } from "@/components/wedding-rentals-collage"
@@ -134,12 +133,8 @@ export default function ProductsPage() {
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <h3 className="font-serif text-2xl font-bold text-card">{category.name}</h3>
+                    <h3 className="font-serif text-2xl font-bold text-card">View {category.name}</h3>
                     <p className="mt-1 text-sm text-card/80">{category.description}</p>
-                    <div className="mt-3 flex items-center gap-2 text-card">
-                      <Store className="h-4 w-4" />
-                      <span className="text-sm font-medium">View Products</span>
-                    </div>
                   </div>
                 </Link>
               ))}

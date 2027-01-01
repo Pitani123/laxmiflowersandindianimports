@@ -118,15 +118,10 @@ export default function LiveCountersPage() {
                     <h3 className="font-serif text-xl font-bold text-foreground">{counter.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{counter.description}</p>
                     <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-                      <span className="text-sm font-medium text-primary">Call Store for Pricing</span>
-                      <Button
-                        asChild
-                        size="sm"
-                        className="bg-primary text-primary-foreground hover:bg-primary/90"
-                      >
+                      <Button asChild size="sm">
                         <a href="tel:+14699889029">
-                          <Phone className="mr-1.5 h-3.5 w-3.5" />
-                          Call
+                          <Phone data-icon="inline-start" />
+                          Call for Pricing
                         </a>
                       </Button>
                     </div>

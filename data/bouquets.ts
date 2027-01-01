@@ -130,7 +130,7 @@ export const bouquetProducts: DBProduct[] = [
     price_in_cents: 18000,
     category: 'bouquets',
     image_url:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet010-AL14FVCB5PpHUIojlqvbRUc6Hc8aeo.jpeg',
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet_010-cp2YqHTBNlyYjjTFWlS0kjZuZBxG4G.jpeg',
     is_active: true,
     created_at: '2026-06-07T00:00:00Z',
     updated_at: '2026-06-07T00:00:00Z',
@@ -143,7 +143,7 @@ export const bouquetProducts: DBProduct[] = [
     price_in_cents: 8500,
     category: 'bouquets',
     image_url:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet011-7VeGNdV8CgszJZxK6Tc4Txiy0rDTvw.jpeg',
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet_011-xShIVmrYVZ4QmpPkGCI4ZFUUkK25LI.jpeg',
     is_active: true,
     created_at: '2026-06-07T00:00:00Z',
     updated_at: '2026-06-07T00:00:00Z',
@@ -156,7 +156,7 @@ export const bouquetProducts: DBProduct[] = [
     price_in_cents: 7500,
     category: 'bouquets',
     image_url:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet012-IhS8S7MkZ1AQG09OfvFzvbJwbFdKB1.jpeg',
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet_012-GpWFZYhNcuuUSF6jM4TwEjQMj2RiVj.jpeg',
     is_active: true,
     created_at: '2026-06-07T00:00:00Z',
     updated_at: '2026-06-07T00:00:00Z',
@@ -169,7 +169,7 @@ export const bouquetProducts: DBProduct[] = [
     price_in_cents: 10000,
     category: 'bouquets',
     image_url:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet013-rbv07U3DLjUeEwF3yllS51wJhb2nQf.jpeg',
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet_013-gKP8VB5lSQOrC0LrZ8b0H0DRwsiSQg.jpeg',
     is_active: true,
     created_at: '2026-06-07T00:00:00Z',
     updated_at: '2026-06-07T00:00:00Z',
@@ -182,7 +182,7 @@ export const bouquetProducts: DBProduct[] = [
     price_in_cents: 9500,
     category: 'bouquets',
     image_url:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet014-V6xjcPEspIA4T3LMFsZrRilRuAWkBh.jpeg',
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Flower_Bouquet_014-vrWmuvmkqpDDdD9YDahyIeFEzOyHzO.jpeg',
     is_active: true,
     created_at: '2026-06-07T00:00:00Z',
     updated_at: '2026-06-07T00:00:00Z',

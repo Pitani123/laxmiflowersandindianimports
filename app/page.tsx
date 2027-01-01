@@ -66,11 +66,11 @@ export default function HomePage() {
               <div className="flex flex-col items-start gap-2">
                 <div className="inline-flex w-44 items-center justify-center gap-1.5 rounded-full bg-accent/20 px-3 py-1.5 text-sm font-medium text-foreground">
                   <Heart className="h-3.5 w-3.5 text-accent" />
-                  <span>USA-Made Wedding Garlands</span>
+                  <span>Wedding Garlands</span>
                 </div>
                 <div className="inline-flex w-44 items-center justify-center gap-1.5 rounded-full bg-accent/20 px-3 py-1.5 text-sm font-medium text-foreground">
                   <Gift className="h-3.5 w-3.5 text-accent" />
-                  <span>Traditional Gifts</span>
+                  <span>Rentals</span>
                 </div>
               </div>
             </div>
@@ -88,11 +88,11 @@ export default function HomePage() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 px-3 py-1.5 text-xs font-medium text-foreground">
                   <Heart className="h-3.5 w-3.5 text-accent" />
-                  <span>USA-Made Wedding Garlands</span>
+                  <span>Wedding Garlands</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 px-3 py-1.5 text-xs font-medium text-foreground">
                   <Gift className="h-3.5 w-3.5 text-accent" />
-                  <span>Traditional Gifts</span>
+                  <span>Rentals</span>
                 </div>
               </div>
               <h1 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl">

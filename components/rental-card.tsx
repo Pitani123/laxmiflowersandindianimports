@@ -1,8 +1,11 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { Button } from '@/components/ui/button'
+import { ProductDetailsLink } from '@/components/product-details-link'
+import { productDetailHref } from '@/lib/product-links'
 import { Phone } from 'lucide-react'
 
 interface RentalCardProps {
@@ -13,7 +16,7 @@ export function RentalCard({ product }: RentalCardProps) {
   return (
     <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-lg">
       {/* Image Container - Better aspect ratio for rental items */}
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <Image
           src={product.image_url || '/images/placeholder.jpg'}
           alt={product.name}
@@ -27,16 +30,21 @@ export function RentalCard({ product }: RentalCardProps) {
       </div>
       
       <div className="p-5">
-        <h3 className="font-serif text-lg font-bold text-foreground">{product.name}</h3>
+        <h3 className="font-serif text-lg font-bold text-foreground">
+          <Link href={productDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         
         {/* Contact for Price */}
-        <Button asChild className="mt-4 w-full bg-primary text-primary-foreground hover:bg-primary/90">
-          <a href="tel:+1234567890">
-            <Phone className="mr-2 h-4 w-4" />
-            Call for Pricing
-          </a>
-        </Button>
+        <div className="mt-4 flex gap-2">
+          <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+            <a href="tel:+1234567890">
+              <Phone data-icon="inline-start" />
+              Call for Pricing
+            </a>
+          </Button>
+          <ProductDetailsLink href={productDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
+        </div>
       </div>
     </div>
   )

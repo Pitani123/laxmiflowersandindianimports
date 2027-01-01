@@ -5,6 +5,7 @@ import { WeddingGarlandsCollage } from "./wedding-garlands-collage"
 import { FreshFlowersCollage } from "./fresh-flowers-collage"
 import { FlowerBouquetCollage } from "./flower-bouquet-collage"
 import { LiveCountersCollage } from "./live-counters-collage"
+import { WeddingRentalsCollage } from "./wedding-rentals-collage"
 
 const categories = [
   {
@@ -29,7 +30,6 @@ const categories = [
       { name: "Decorative Coconuts", href: "/products/wedding/decorative-coconuts" },
       { name: "Wedding Accessories", href: "/products/wedding/wedding-accessories" },
       { name: "Hair Accessories", href: "/products/wedding/hair-accessories" },
-      { name: "Wedding Rentals", href: "/products/wedding/rentals" },
       { name: "Car Decorations", href: "/products/wedding/car-decorations" },
     ],
   },
@@ -86,6 +86,8 @@ export function ProductCategories() {
                 <FlowerBouquetCollage />
               ) : category.name === "Live Counters" ? (
                 <LiveCountersCollage />
+              ) : category.name === "Rentals" ? (
+                <WeddingRentalsCollage />
               ) : (
                 <Image
                   src={category.image}
@@ -97,7 +99,7 @@ export function ProductCategories() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-4">
                 <h3 className="font-serif text-xl font-bold text-white">
-                  {category.name}
+                  View {category.name}
                 </h3>
                 <p className="mt-1 text-sm text-white/80">{category.description}</p>
               </div>
@@ -114,7 +116,7 @@ export function ProductCategories() {
                     href={sub.href}
                     className="inline-flex items-center rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                   >
-                    {sub.name}
+                    View {sub.name}
                   </Link>
                 ))}
               </div>

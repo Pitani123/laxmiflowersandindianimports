@@ -139,7 +139,7 @@ export const hairAccessories: HairAccessory[] = [
   {
     id: "hair-021",
     name: "LFUSHA021",
-    description: "Full white jasmine-style flower hair accessory in a classic horseshoe shape, with black thread ties for secure wear. Perfect for traditional bridal hairstyles and religious ceremonies.",
+    description: "Full white baby breath flower hair accessory in a classic horseshoe shape, with black thread ties for secure wear. Perfect for traditional bridal hairstyles and religious ceremonies.",
     images: ["https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-10-31%20at%202.00.47%20PM-YUeGrcYetaHqkrvBPlM2Vamf1DKGEd.jpeg"],
     priceInCents: 2500, // $25.00
   },

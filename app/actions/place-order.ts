@@ -2,6 +2,7 @@
 
 import { Resend } from 'resend'
 import { createOrder } from '@/lib/db-orders'
+import { resolveCartItems } from '@/lib/cart-pricing'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -35,14 +36,17 @@ function formatPrice(priceInCents: number): string {
 
 export async function placeOrder(input: PlaceOrderInput): Promise<{ success: boolean; orderId?: string; error?: string }> {
   try {
-    // Calculate total
-    const totalInCents = input.items.reduce(
-      (sum, item) => sum + item.priceInCents * item.quantity, 
-      0
+    const pricedItems = await resolveCartItems(input.items)
+    if (!pricedItems) {
+      return { success: false, error: 'Your cart contains invalid or unavailable items.' }
+    }
+
+    const totalInCents = pricedItems.reduce(
+      (sum, item) => sum + item.priceInCents * item.quantity,
+      0,
     )
 
-    // Create order items for database
-    const orderItems = input.items.map(item => ({
+    const orderItems = pricedItems.map(item => ({
       product_id: item.productId,
       product_name: item.productName,
       quantity: item.quantity,
@@ -57,7 +61,6 @@ export async function placeOrder(input: PlaceOrderInput): Promise<{ success: boo
       shipping_address: input.shippingAddress,
       total_in_cents: totalInCents,
       items: orderItems,
-      status: 'pending',
     })
 
     if (orderError || !order) {
@@ -66,7 +69,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<{ success: boo
     }
 
     // Build order items HTML for email with product images
-    const itemsHtml = input.items.map(item => `
+    const itemsHtml = pricedItems.map(item => `
       <tr>
         <td style="padding: 12px 8px; border-bottom: 1px solid #eee; vertical-align: middle;">
           <div style="display: flex; align-items: center; gap: 12px;">

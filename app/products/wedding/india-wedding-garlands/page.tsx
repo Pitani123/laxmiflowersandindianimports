@@ -9,6 +9,7 @@ import { ProductNotice } from "@/components/product-notice"
 import { GarlandGrid } from "@/components/garland-grid"
 import { IndiaWeddingGarlandsCollage } from "@/components/india-wedding-garlands-collage"
 import { indiaWeddingGarlands } from "@/lib/india-wedding-garlands-data"
+import { indiaGarlandDetailHref } from "@/lib/product-links"
 
 export default function IndiaWeddingGarlandsPage() {
   const batchSize = 12
@@ -59,6 +60,7 @@ export default function IndiaWeddingGarlandsPage() {
             </div>
             <GarlandGrid
               garlands={indiaWeddingGarlands}
+              detailHref={indiaGarlandDetailHref}
               batchSize={batchSize}
               onAllDisplayed={() => setShowFooter(true)}
             />

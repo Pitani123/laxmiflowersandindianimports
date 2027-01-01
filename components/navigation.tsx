@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { Menu, X, Phone, ChevronDown } from "lucide-react"
+import { Menu, X, Phone, ChevronDown, Home } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { CartIcon } from "@/components/cart-icon"
 import { PromotionsBanner } from "@/components/promotions-banner"
@@ -26,7 +26,6 @@ const productLinks = [
       { href: "/products/wedding/decorative-coconuts", label: "Decorative Coconuts" },
       { href: "/products/wedding/wedding-accessories", label: "Wedding Accessories" },
       { href: "/products/wedding/hair-accessories", label: "Hair Accessories" },
-      { href: "/products/wedding/rentals", label: "Wedding Rentals" },
       { href: "/products/wedding/car-decorations", label: "Car Decorations" },
     ]
   },
@@ -167,6 +166,14 @@ export function Navigation() {
             <Phone className="h-4 w-4" />
             <span>+1-469-988-9029</span>
           </a>
+          <Link
+            href="/"
+            aria-label="Go to home page"
+            title="Home"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <Home className="h-5 w-5" aria-hidden="true" />
+          </Link>
           <CartIcon />
           <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
             <Link href="/locations">Visit Store</Link>
@@ -175,6 +182,14 @@ export function Navigation() {
 
         {/* Mobile Cart & Menu */}
         <div className="flex items-center gap-3 lg:hidden">
+          <Link
+            href="/"
+            aria-label="Go to home page"
+            title="Home"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <Home className="h-5 w-5" aria-hidden="true" />
+          </Link>
           <CartIcon />
           <button
             className="flex items-center justify-center"
