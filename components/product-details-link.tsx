@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { CopyProductLink } from '@/components/copy-product-link'
 import { cn } from '@/lib/utils'
 
 interface ProductDetailsLinkProps {
@@ -10,11 +10,11 @@ interface ProductDetailsLinkProps {
 
 export function ProductDetailsLink({ href, className }: ProductDetailsLinkProps) {
   return (
-    <Button asChild className={cn('w-full min-w-0', className)}>
-      <Link href={href}>
-        View Product Details
-        <ArrowRight data-icon="inline-end" aria-hidden="true" />
-      </Link>
-    </Button>
+    <>
+      <CopyProductLink href={href} iconOnly className="shrink-0" />
+      <Button asChild className={cn('w-full min-w-0', className)}>
+        <Link href={href}>View Product Details</Link>
+      </Button>
+    </>
   )
 }
