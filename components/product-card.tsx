@@ -5,9 +5,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { DBProduct } from '@/lib/types'
 import { AddToCartButton } from '@/components/add-to-cart-button'
+import { Button } from '@/components/ui/button'
 import { productDetailHref } from '@/lib/product-links'
 import { ProductDetailsLink } from '@/components/product-details-link'
-import { Store, Phone, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Store, X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -81,13 +82,7 @@ export function ProductCard({ product, showCartButton = true }: ProductCardProps
             {product.price_in_cents > 0 ? (
               <span className="text-lg font-bold text-primary">{formatPrice(product.price_in_cents)}</span>
             ) : product.pre_order_only ? (
-              <a
-                href="tel:+14699889029"
-                className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                <Phone className="h-4 w-4" />
-                Call for Pricing
-              </a>
+              <span className="text-sm font-semibold text-primary">Call for Pricing</span>
             ) : (
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Store className="h-4 w-4" />
@@ -101,6 +96,11 @@ export function ProductCard({ product, showCartButton = true }: ProductCardProps
             )}
           </div>
           <div className="mt-3 flex gap-2">
+            {!canAddToCart && product.pre_order_only && (
+              <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+                <a href="tel:+14699889029">Call for Pricing</a>
+              </Button>
+            )}
             {canAddToCart && (
               <AddToCartButton
                 product={product}

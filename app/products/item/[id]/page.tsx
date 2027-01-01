@@ -118,7 +118,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   </Button>
                 ) : usesSizeOptions ? null : (
                   <Button asChild className="w-full sm:w-auto">
-                    <a href="tel:+14699889029"><Phone aria-hidden="true" />Call to inquire</a>
+                    <a href="tel:+14699889029"><Phone aria-hidden="true" />Call for Pricing</a>
                   </Button>
                 )}
                 <CopyProductLink />

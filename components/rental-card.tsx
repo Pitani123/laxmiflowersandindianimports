@@ -36,13 +36,15 @@ export function RentalCard({ product }: RentalCardProps) {
         <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         
         {/* Contact for Price */}
-        <Button asChild className="mt-4 w-full bg-primary text-primary-foreground hover:bg-primary/90">
-          <a href="tel:+1234567890">
-            <Phone className="mr-2 h-4 w-4" />
-            Call for Pricing
-          </a>
-        </Button>
-        <ProductDetailsLink href={productDetailHref(product.id)} className="mt-3" />
+        <div className="mt-4 flex gap-2">
+          <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+            <a href="tel:+1234567890">
+              <Phone data-icon="inline-start" />
+              Call for Pricing
+            </a>
+          </Button>
+          <ProductDetailsLink href={productDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
+        </div>
       </div>
     </div>
   )

@@ -10,9 +10,9 @@ interface ProductDetailsLinkProps {
 
 export function ProductDetailsLink({ href, className }: ProductDetailsLinkProps) {
   return (
-    <Button asChild variant="outline" className={cn('w-full min-w-0', className)}>
+    <Button asChild className={cn('w-full min-w-0', className)}>
       <Link href={href}>
-        View product details
+        View Product Details
         <ArrowRight data-icon="inline-end" aria-hidden="true" />
       </Link>
     </Button>

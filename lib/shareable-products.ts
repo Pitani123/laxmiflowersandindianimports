@@ -140,7 +140,7 @@ export async function getShareableProduct(id: string): Promise<ShareableProduct 
       images: rental.images.length ? rental.images : ['/images/placeholder.jpg'],
       category: 'Wedding Rentals',
       categoryHref: '/products/rentals',
-      priceLabel: 'Call store for pricing',
+      priceLabel: 'Call for Pricing',
     }
   }
 

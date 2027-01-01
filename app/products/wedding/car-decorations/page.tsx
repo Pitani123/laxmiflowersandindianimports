@@ -89,11 +89,6 @@ export default function CarDecorationsPage() {
                     <h3 className="font-serif text-lg font-bold text-foreground">{item.name}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
 
-                    <div className="mt-4 flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Price</span>
-                      <p className="text-base font-semibold text-primary">Call Store for Pricing</p>
-                    </div>
-
                     <Button asChild className="mt-4 w-full bg-primary text-primary-foreground hover:bg-primary/90">
                       <a href="tel:+14699889029">
                         <Phone className="mr-2 h-4 w-4" />

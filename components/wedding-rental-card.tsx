@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ProductDetailsLink } from '@/components/product-details-link'
+import { Button } from '@/components/ui/button'
 import { WeddingRental } from '@/lib/wedding-rentals-data'
 import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import {
@@ -14,7 +15,7 @@ import {
 import { weddingRentalDetailHref } from '@/lib/product-links'
 
 function formatPricePerDay(_priceInCents: number): string {
-  return 'Call Store for Pricing'
+  return 'Call for Pricing'
 }
 
 interface WeddingRentalCardProps {
@@ -71,10 +72,12 @@ export function WeddingRentalCard({ product }: WeddingRentalCardProps) {
             <Link href={weddingRentalDetailHref(product.id)} className="hover:text-primary hover:underline">{product.name}</Link>
           </h3>
           <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-lg font-bold text-primary">{formatPricePerDay(product.pricePerDayInCents)}</span>
+          <div className="mt-4 flex gap-2">
+            <Button asChild className="min-w-0 flex-1 px-2 text-xs sm:px-4 sm:text-sm">
+              <a href="tel:+14699889029">Call for Pricing</a>
+            </Button>
+            <ProductDetailsLink href={weddingRentalDetailHref(product.id)} className="flex-1 px-2 text-xs sm:px-4 sm:text-sm" />
           </div>
-  <ProductDetailsLink href={weddingRentalDetailHref(product.id)} className="mt-4" />
         </div>
       </div>
 
