@@ -27,6 +27,7 @@ async function getCmsRentalProducts(): Promise<DBProduct[]> {
       is_active: data.isActive,
       created_at: data.createdAt,
       updated_at: data.updatedAt,
+      sort_order: data.sortOrder ?? 1000,
     }))
 }
 
@@ -40,7 +41,7 @@ export async function getProductsByCategory(category: string): Promise<DBProduct
     ? await getCmsRentalProducts()
     : localProducts.filter((product) => product.is_active && product.category === category)
 
-  return products.sort((a, b) => a.name.localeCompare(b.name))
+  return products.sort((a, b) => (a.sort_order ?? 1000) - (b.sort_order ?? 1000) || a.name.localeCompare(b.name))
 }
 
 export async function getProductById(id: string): Promise<DBProduct | null> {

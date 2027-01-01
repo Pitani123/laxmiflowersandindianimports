@@ -14,6 +14,7 @@ export default defineConfig({
         image: fields.image(),
         priceInCents: z.number().int().nonnegative(),
         isActive: z.boolean(),
+        sortOrder: z.number().int().optional(),
         createdAt: fields.date(),
         updatedAt: fields.date(),
         status: z.enum(['draft', 'published']),
