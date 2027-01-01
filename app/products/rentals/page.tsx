@@ -68,15 +68,7 @@ export default async function RentalsPage() {
               </section>
             )}
 
-            <section id="event-rentals" aria-labelledby="event-rentals-heading" className="scroll-mt-8">
-              {weddingRentals.length > 0 && (
-                <div className="mb-6">
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">More for your gathering</p>
-                  <h2 id="event-rentals-heading" className="mt-1 font-serif text-3xl font-bold text-foreground sm:text-4xl">
-                    Event Rentals
-                  </h2>
-                </div>
-              )}
+            <section id="event-rentals" aria-label="Event rental products" className="scroll-mt-8">
               {products.length > 0 ? (
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {products.map((product) => <RentalCard key={product.id} product={product} />)}
