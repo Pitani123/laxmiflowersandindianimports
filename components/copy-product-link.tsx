@@ -18,9 +18,9 @@ export function CopyProductLink() {
   }
 
   return (
-    <Button type="button" variant="outline" onClick={copyLink}>
+    <Button type="button" onClick={copyLink}>
       {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-      {copied ? 'Link copied' : 'Copy product link'}
+      {copied ? 'Link copied' : 'Copy Product Link'}
     </Button>
   )
 }
